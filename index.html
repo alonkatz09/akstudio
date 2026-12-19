@@ -2732,7 +2732,7 @@ html.lenis, html.lenis body {
   backface-visibility: hidden;
 }
 </style>
-<link rel="stylesheet" href="light-theme.css"/>
+<link rel="stylesheet" href="light-theme.css?v=4"/>
 </head>
 <body>
 
@@ -2862,7 +2862,7 @@ html.lenis, html.lenis body {
 <!-- ══════ ABOUT ══════ -->
 <section id="about">
   <div class="sec-inner">
-    <div class="gc about-card rv">
+    <div class="about-card rv">
       <div class="about-logo">
          <img src="logo.webp" alt="AK STUDIO - אודות הסטודיו" loading="lazy"/>
       </div>
@@ -3314,10 +3314,7 @@ html.lenis, html.lenis body {
       </div>
     </div>
   </div>
-</section>
-
-<!-- ══════ FOOTER ══════ -->
-<footer>
+  <footer class="contact-footer">
   <div class="foot-logo"><img src="logo.webp" alt="AK STUDIO - דף נחיתה ואתרים" loading="lazy"/></div>
   <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <a href="https://wa.me/972584846272" target="_blank" rel="noopener" class="foot-up" aria-label="WhatsApp" style="display:flex;align-items:center;gap:6px">
@@ -3335,6 +3332,10 @@ html.lenis, html.lenis body {
     חזרה למעלה
   </a>
 </footer>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+
 
 <!-- GSAP & ScrollTrigger -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -3440,6 +3441,44 @@ if(processSection){
   const easeOut=value=>1-Math.pow(1-value,3);
   const isProcessMobile=()=>window.matchMedia('(max-width: 768px)').matches;
   let processTicking=false;
+  let mobileFrame=0;
+  let mobileTime=0;
+  let mobileProgress=0;
+  let mobileTarget=0;
+  const mobileSteps=processSteps.map(()=>0);
+  let mobileStepTargets=processSteps.map(()=>0);
+  const reduceProcessMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function animateMobileProcess(time){
+    mobileFrame=0;
+    if(!isProcessMobile()){mobileTime=0;return;}
+    const dt=mobileTime ? Math.min(time-mobileTime,50) : 16;
+    mobileTime=time;
+    const amount=reduceProcessMotion.matches ? 1 : 1-Math.exp(-dt/90);
+    mobileProgress+=(mobileTarget-mobileProgress)*amount;
+    const copy=processSection.querySelector('.process-copy');
+    copy.style.setProperty('--timeline-progress',mobileProgress.toFixed(4));
+    let active=0;
+    mobileSteps.forEach((value,index)=>{
+      mobileSteps[index]=value+(mobileStepTargets[index]-value)*amount;
+      processSteps[index].style.setProperty('--step-progress',mobileSteps[index].toFixed(4));
+      if(mobileSteps[index]>.55) active=index;
+    });
+    processSteps.forEach((step,index)=>step.classList.toggle('is-active',index===active));
+    const moving=Math.abs(mobileTarget-mobileProgress)>.0005 ||
+      mobileSteps.some((value,index)=>Math.abs(value-mobileStepTargets[index])>.0005);
+    if(moving) mobileFrame=requestAnimationFrame(animateMobileProcess);
+    else mobileTime=0;
+  }
+  function setMobileProcessTargets(){
+    const copy=processSection.querySelector('.process-copy');
+    const rect=copy.getBoundingClientRect();
+    mobileTarget=clamp((window.innerHeight*.55-rect.top)/Math.max(rect.height,1));
+    mobileStepTargets=processSteps.map(step=>{
+      const box=step.getBoundingClientRect();
+      return clamp((window.innerHeight*.72-box.top)/Math.max(box.height*.75,1));
+    });
+    if(!mobileFrame) mobileFrame=requestAnimationFrame(animateMobileProcess);
+  }
   let codeChars=[];
   let codeCaret=null;
   let codeVisible=-1;
@@ -3572,17 +3611,7 @@ if(processSection){
     if(sectionBounds.bottom<0 || sectionBounds.top>window.innerHeight) return;
 
     if(isProcessMobile()) {
-      const copy=processSection.querySelector('.process-copy');
-      const rect=copy.getBoundingClientRect();
-      const progress=clamp((window.innerHeight*.55-rect.top)/Math.max(rect.height,1));
-      copy.style.setProperty('--timeline-progress',progress.toFixed(4));
-      let nearest=0, distance=Infinity;
-      processSteps.forEach((step,index)=>{
-        const box=step.getBoundingClientRect();
-        const d=Math.abs(box.top+box.height/2-window.innerHeight*.55);
-        if(d<distance){distance=d;nearest=index;}
-      });
-      processSteps.forEach((step,index)=>step.classList.toggle('is-active',index===nearest));
+      setMobileProcessTargets();
       return;
     }
 
