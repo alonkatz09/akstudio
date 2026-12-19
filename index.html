@@ -2732,7 +2732,7 @@ html.lenis, html.lenis body {
   backface-visibility: hidden;
 }
 </style>
-<link rel="stylesheet" href="light-theme.css?v=5"/>
+<link rel="stylesheet" href="light-theme.css?v=6"/>
 </head>
 <body>
 
@@ -3471,11 +3471,22 @@ if(processSection){
   }
   function setMobileProcessTargets(){
     const copy=processSection.querySelector('.process-copy');
-    const rect=copy.getBoundingClientRect();
-    mobileTarget=clamp((window.innerHeight*.55-rect.top)/Math.max(rect.height,1));
+    const spine=copy.querySelector('.timeline-spine');
+    const spineRect=spine.getBoundingClientRect();
+    const line=window.innerHeight*.55;
+    // Anchor the bar to the step dots: the filled tip reaches each dot
+    // exactly when that step crosses the reading line.
+    const dotOffset=27;
+    const firstDot=processSteps[0].getBoundingClientRect().top+dotOffset;
+    const lastDot=processSteps[processSteps.length-1].getBoundingClientRect().top+dotOffset;
+    const travel=clamp((line-firstDot)/Math.max(lastDot-firstDot,1));
+    const firstInSpine=firstDot-spineRect.top;
+    const lastInSpine=lastDot-spineRect.top;
+    mobileTarget=clamp((firstInSpine+travel*(lastInSpine-firstInSpine))/Math.max(spineRect.height,1));
     mobileStepTargets=processSteps.map(step=>{
       const box=step.getBoundingClientRect();
-      return clamp((window.innerHeight*.72-box.top)/Math.max(box.height*.75,1));
+      const center=box.top+box.height/2;
+      return clamp(1-Math.abs(center-line)/Math.max(window.innerHeight*.48,1));
     });
     if(!mobileFrame) mobileFrame=requestAnimationFrame(animateMobileProcess);
   }
