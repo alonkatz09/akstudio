@@ -3192,3 +3192,73 @@ html.process-phone-mode #process .process-phone-progress-count {
         top: clamp(14px, 2.2vh, 22px);
     }
 }
+
+/* Mobile process cards: muted blue surfaces and a softer, layered handoff. */
+html.process-phone-mode #process .process-phone-step {
+    border-color: rgba(70, 100, 155, .2) !important;
+    background: linear-gradient(145deg, #e7edf7 0%, #dce5f2 100%) !important;
+    box-shadow: 0 18px 40px rgba(35, 57, 100, .12), inset 0 1px 0 rgba(255,255,255,.7) !important;
+    filter: blur(5px) saturate(.86) !important;
+    transform: translate3d(0, 24px, 0) rotateX(-2deg) scale(.97) !important;
+    transition:
+        opacity .48s ease,
+        filter .62s cubic-bezier(.2,.75,.25,1),
+        transform .7s cubic-bezier(.16,1,.3,1),
+        border-color .45s ease,
+        box-shadow .5s ease,
+        visibility 0s linear .48s !important;
+}
+
+html.process-phone-mode #process .process-phone-step.is-active {
+    border-color: rgba(65, 99, 159, .3) !important;
+    box-shadow: 0 22px 48px rgba(35, 57, 100, .16), inset 0 1px 0 rgba(255,255,255,.82) !important;
+    filter: blur(0) saturate(1) !important;
+    transform: translate3d(0, 0, 0) rotateX(0) scale(1) !important;
+    transition-delay: 0s, 0s, 0s, 0s, 0s, 0s !important;
+}
+
+html.process-phone-mode #process .process-phone-step::before {
+    background: linear-gradient(90deg, rgba(63, 99, 166, .25), #5278bd 52%, rgba(63, 99, 166, .25));
+}
+
+html.process-phone-mode #process .process-phone-step::after { color: #627594; }
+
+/* Light FAQ surfaces with dark, high contrast question and answer text. */
+#faq .faq-item {
+    border-color: #d9e1ee;
+    border-radius: 14px;
+    background: #f0f3f8;
+    box-shadow: 0 5px 18px rgba(23, 35, 74, .045);
+}
+
+#faq .faq-item:focus-within { border-color: #bdcbe0; }
+
+#faq .faq-btn,
+#faq .faq-btn:hover,
+#faq .faq-btn.open {
+    color: #17234a;
+    background: transparent;
+}
+
+#faq .faq-btn:hover { background: rgba(75, 105, 160, .055); }
+
+#faq .faq-icon,
+#faq .faq-btn.open .faq-icon {
+    color: #3f5f98;
+    background: #e1e8f2;
+}
+
+#faq .faq-ans p {
+    color: #394963;
+    border-top-color: #d7dfeb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.process-phone-mode #process .process-phone-step,
+    html.process-phone-mode #process .process-phone-step::before,
+    html.process-phone-mode #process .process-phone-step::after {
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
