@@ -3144,13 +3144,13 @@ html.process-phone-mode #process .process-phone-progress-count {
     #landing .land-text h2 {
         max-width: 20ch;
         margin-bottom: 4px;
-        font-size: clamp(1.52rem, 6.2vw, 1.95rem);
+        font-size: clamp(1.66rem, 6.8vw, 2.12rem);
         line-height: 1.08;
     }
 
     #landing .land-text p {
         max-width: 42ch;
-        font-size: clamp(.82rem, 3.45vw, .92rem);
+        font-size: clamp(.9rem, 3.8vw, .99rem);
         line-height: 1.42;
     }
 
@@ -3159,19 +3159,20 @@ html.process-phone-mode #process .process-phone-progress-count {
         margin-bottom: 7px;
     }
 
-    #landing .puzzle-piece > span { font-size: clamp(.64rem, 2.8vw, .76rem); }
-    #landing .puzzle-piece-center > span { font-size: clamp(.7rem, 3vw, .82rem); }
+    #landing .puzzle-piece > span { font-size: clamp(.68rem, 3vw, .8rem); }
+    #landing .puzzle-piece-center > span { font-size: clamp(.74rem, 3.2vw, .88rem); }
     #landing .puzzle-piece > span::before { width: 14px; height: 2px; margin-bottom: 5px; }
-    #landing .puzzle-copy > p { margin-bottom: 2px; font-size: .8rem; }
-    #landing .puzzle-copy h3 { font-size: clamp(1.48rem, 6vw, 1.88rem); }
+    #landing .puzzle-copy > p { margin-bottom: 2px; font-size: .86rem; }
+    #landing .puzzle-copy h3 { font-size: clamp(1.62rem, 6.6vw, 2.05rem); }
 }
 
 @media (max-width: 370px) {
     #landing { padding: 66px 12px 18px; }
-    #landing .land-text h2 { font-size: 1.48rem; }
+    #landing .land-text h2 { font-size: 1.58rem; }
     #landing .puzzle-board { width: min(62vw, 224px); }
-    #landing .puzzle-piece > span { font-size: .62rem; }
-    #landing .puzzle-copy h3 { font-size: 1.44rem; }
+    #landing .puzzle-piece > span { font-size: .66rem; }
+    #landing .puzzle-piece-center > span { font-size: .72rem; }
+    #landing .puzzle-copy h3 { font-size: 1.54rem; }
 }
 
 @media (max-width: 600px) {
@@ -3181,7 +3182,9 @@ html.process-phone-mode #process .process-phone-progress-count {
     }
 
     #landing .land-text p {
-        font-size: clamp(.9rem, 3.8vw, 1.01rem);
+        color: #000;
+        -webkit-text-fill-color: #000;
+        font-size: clamp(.96rem, 4.05vw, 1.08rem);
     }
 
     #landing .landing-puzzle {
