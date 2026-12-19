@@ -3097,3 +3097,38 @@ html.process-phone-mode #process .process-phone-progress-count {
     #about .about-pills { gap: 10px 16px; margin-top: 20px; }
     #about .about-pill { font-size: .9rem; }
 }
+
+/* Keep the pinned puzzle's headline clear of the fixed mobile navigation. */
+@media (max-width: 768px) {
+    #landing {
+        padding: 68px 16px 24px;
+    }
+
+    #landing .landing-intro {
+        gap: 10px;
+    }
+
+    #landing .land-text h2 {
+        max-width: 18ch;
+        margin-bottom: 6px;
+        font-size: clamp(1.68rem, 6.7vw, 2.18rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    #landing .land-text p {
+        max-width: 40ch;
+        font-size: clamp(.9rem, 3.6vw, 1rem);
+        line-height: 1.48;
+    }
+
+    /* The surrounding tiles sit above the center tabs, so they never look
+       like they shrink when the highlighted piece lands on top of them. */
+    #landing .puzzle-piece-center { z-index: 1; }
+    #landing .puzzle-piece:not(.puzzle-piece-center) { z-index: 2; }
+}
+
+@media (max-width: 370px) {
+    #landing { padding: 64px 14px 22px; }
+    #landing .land-text h2 { font-size: 1.62rem; }
+}
