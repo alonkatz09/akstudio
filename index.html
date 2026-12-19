@@ -5501,7 +5501,7 @@
                 scrollTrigger: {
                     trigger: story,
                     start: 'top top',
-                    end: () => `+=${window.innerWidth <= 768 ? 1450 : 1600}`,
+                    end: () => `+=${window.innerWidth <= 768 ? 1280 : 1600}`,
                     pin: true,
                     scrub: 0.85,
                     anticipatePin: 1,
@@ -5530,7 +5530,7 @@
                 xPercent: 0,
                 yPercent: 0,
                 rotation: 0,
-                scale: 1.05,
+                scale: 1,
                 autoAlpha: 1,
                 duration: .68,
                 ease: 'power3.inOut',
@@ -5546,39 +5546,44 @@
                 duration: .42,
                 ease: 'power3.out'
             }, centerDrop);
-            // A tiny, damped landing wobble gives the center piece a tactile snap-in.
-            timeline.to(centerPiece, {
-                xPercent: -1.8, yPercent: 1.2, rotation: 4.2, scale: 1.22,
-                duration: .105, ease: 'power2.inOut'
-            }, centerDrop + .42);
-            timeline.to(centerPiece, {
-                xPercent: 1.15, yPercent: -.72, rotation: -2.7, scale: 1.12,
-                duration: .105, ease: 'power2.inOut'
-            }, centerDrop + .525);
-            timeline.to(centerPiece, {
-                xPercent: -.48, yPercent: .3, rotation: 1.05, scale: 1.15,
-                duration: .105, ease: 'power2.inOut'
-            }, centerDrop + .63);
-            timeline.to(centerPiece, {
-                xPercent: 0, yPercent: 0, rotation: 0, scale: 1.1,
-                duration: .13, ease: 'power2.out'
-            }, centerDrop + .735);
-            // The impact ripples through the outside tiles with a smaller, quick tremor.
-            timeline.to(outerPieces, {
-                xPercent: .45, yPercent: -.4, rotation: .7,
-                scale: 1.05,
-                duration: .07, ease: 'power2.inOut', stagger: { each: .006, from: 'center' }
-            }, centerDrop + .42);
-            timeline.to(outerPieces, {
-                xPercent: -.28, yPercent: .22, rotation: -.38,
-                scale: 1.05,
-                duration: .07, ease: 'power2.inOut', stagger: { each: .006, from: 'center' }
-            }, centerDrop + .49);
-            timeline.to(outerPieces, {
-                xPercent: 0, yPercent: 0, rotation: 0,
-                scale: 1.05,
-                duration: .09, ease: 'power2.out', stagger: { each: .006, from: 'center' }
-            }, centerDrop + .56);
+            if (centerEntersFromSide) {
+                // Keep the phone landing clean and stable: no shake on either layer.
+                timeline.to(centerPiece, {
+                    xPercent: 0, yPercent: 0, rotation: 0, scale: 1.08,
+                    duration: .2, ease: 'power2.out'
+                }, centerDrop + .42);
+            } else {
+                // A restrained landing wobble on larger screens only.
+                timeline.to(centerPiece, {
+                    xPercent: -1.8, yPercent: 1.2, rotation: 4.2, scale: 1.22,
+                    duration: .105, ease: 'power2.inOut'
+                }, centerDrop + .42);
+                timeline.to(centerPiece, {
+                    xPercent: 1.15, yPercent: -.72, rotation: -2.7, scale: 1.12,
+                    duration: .105, ease: 'power2.inOut'
+                }, centerDrop + .525);
+                timeline.to(centerPiece, {
+                    xPercent: -.48, yPercent: .3, rotation: 1.05, scale: 1.15,
+                    duration: .105, ease: 'power2.inOut'
+                }, centerDrop + .63);
+                timeline.to(centerPiece, {
+                    xPercent: 0, yPercent: 0, rotation: 0, scale: 1.1,
+                    duration: .13, ease: 'power2.out'
+                }, centerDrop + .735);
+                // The impact ripples through the outside tiles with a smaller tremor.
+                timeline.to(outerPieces, {
+                    xPercent: .45, yPercent: -.4, rotation: .7,
+                    duration: .07, ease: 'power2.inOut', stagger: { each: .006, from: 'center' }
+                }, centerDrop + .42);
+                timeline.to(outerPieces, {
+                    xPercent: -.28, yPercent: .22, rotation: -.38,
+                    duration: .07, ease: 'power2.inOut', stagger: { each: .006, from: 'center' }
+                }, centerDrop + .49);
+                timeline.to(outerPieces, {
+                    xPercent: 0, yPercent: 0, rotation: 0,
+                    duration: .09, ease: 'power2.out', stagger: { each: .006, from: 'center' }
+                }, centerDrop + .56);
+            }
             timeline.to('.puzzle-highlight i', { scaleX: 1, duration: .14, ease: 'power2.out' }, centerDrop + .82);
             timeline.to('.puzzle-highlight-text', {
                 color: '#2854bc',
