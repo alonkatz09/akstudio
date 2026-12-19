@@ -4222,7 +4222,7 @@
                     backface-visibility: hidden;
                 }
     </style>
-    <link rel="stylesheet" href="light-theme.css?v=17" />
+    <link rel="stylesheet" href="light-theme.css?v=18" />
 </head>
 <body>
 
@@ -5541,26 +5541,26 @@
                 xPercent: 0,
                 yPercent: -14,
                 rotation: -10,
-                scale: 1.34,
+                scale: 1.18,
                 autoAlpha: 1,
                 duration: .42,
                 ease: 'power3.out'
             }, centerDrop);
             // A tiny, damped landing wobble gives the center piece a tactile snap-in.
             timeline.to(centerPiece, {
-                xPercent: -1.8, yPercent: 1.2, rotation: 4.2, scale: 1.39,
+                xPercent: -1.8, yPercent: 1.2, rotation: 4.2, scale: 1.22,
                 duration: .105, ease: 'power2.inOut'
             }, centerDrop + .42);
             timeline.to(centerPiece, {
-                xPercent: 1.15, yPercent: -.72, rotation: -2.7, scale: 1.21,
+                xPercent: 1.15, yPercent: -.72, rotation: -2.7, scale: 1.12,
                 duration: .105, ease: 'power2.inOut'
             }, centerDrop + .525);
             timeline.to(centerPiece, {
-                xPercent: -.48, yPercent: .3, rotation: 1.05, scale: 1.24,
+                xPercent: -.48, yPercent: .3, rotation: 1.05, scale: 1.15,
                 duration: .105, ease: 'power2.inOut'
             }, centerDrop + .63);
             timeline.to(centerPiece, {
-                xPercent: 0, yPercent: 0, rotation: 0, scale: 1.2,
+                xPercent: 0, yPercent: 0, rotation: 0, scale: 1.1,
                 duration: .13, ease: 'power2.out'
             }, centerDrop + .735);
             // The impact ripples through the outside tiles with a smaller, quick tremor.
