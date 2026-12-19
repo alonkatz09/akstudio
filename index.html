@@ -2732,7 +2732,7 @@ html.lenis, html.lenis body {
   backface-visibility: hidden;
 }
 </style>
-<link rel="stylesheet" href="light-theme.css?v=4"/>
+<link rel="stylesheet" href="light-theme.css?v=5"/>
 </head>
 <body>
 
@@ -3448,75 +3448,37 @@ if(processSection){
   const mobileSteps=processSteps.map(()=>0);
   let mobileStepTargets=processSteps.map(()=>0);
   const reduceProcessMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- function animateMobileProcess(time) {
-  mobileFrame = 0;
-  if (!isProcessMobile()) {
-    mobileTime = 0;
-    return;
+  function animateMobileProcess(time){
+    mobileFrame=0;
+    if(!isProcessMobile()){mobileTime=0;return;}
+    const dt=mobileTime ? Math.min(time-mobileTime,50) : 16;
+    mobileTime=time;
+    const amount=reduceProcessMotion.matches ? 1 : 1-Math.exp(-dt/170);
+    mobileProgress+=(mobileTarget-mobileProgress)*amount;
+    const copy=processSection.querySelector('.process-copy');
+    copy.style.setProperty('--timeline-progress',mobileProgress.toFixed(4));
+    let active=0;
+    mobileSteps.forEach((value,index)=>{
+      mobileSteps[index]=value+(mobileStepTargets[index]-value)*amount;
+      processSteps[index].style.setProperty('--step-progress',mobileSteps[index].toFixed(4));
+      if(mobileSteps[index]>.55) active=index;
+    });
+    processSteps.forEach((step,index)=>step.classList.toggle('is-active',index===active));
+    const moving=Math.abs(mobileTarget-mobileProgress)>.0005 ||
+      mobileSteps.some((value,index)=>Math.abs(value-mobileStepTargets[index])>.0005);
+    if(moving) mobileFrame=requestAnimationFrame(animateMobileProcess);
+    else mobileTime=0;
   }
-  const dt = mobileTime ? Math.min(time - mobileTime, 48) : 16;
-  mobileTime = time;
-  const amount = reduceProcessMotion.matches ? 1 : 1 - Math.exp(-dt / 42);
-
-  mobileProgress += (mobileTarget - mobileProgress) * amount;
-  const copy = processSection.querySelector('.process-copy');
-  if (copy) {
-    copy.style.setProperty('--timeline-progress', mobileProgress.toFixed(4));
+  function setMobileProcessTargets(){
+    const copy=processSection.querySelector('.process-copy');
+    const rect=copy.getBoundingClientRect();
+    mobileTarget=clamp((window.innerHeight*.55-rect.top)/Math.max(rect.height,1));
+    mobileStepTargets=processSteps.map(step=>{
+      const box=step.getBoundingClientRect();
+      return clamp((window.innerHeight*.72-box.top)/Math.max(box.height*.75,1));
+    });
+    if(!mobileFrame) mobileFrame=requestAnimationFrame(animateMobileProcess);
   }
-
-  let bestIndex = 0;
-  let bestScore = -1;
-
-  mobileSteps.forEach((value, index) => {
-    mobileSteps[index] = value + (mobileStepTargets[index] - value) * amount;
-    processSteps[index].style.setProperty('--step-progress', mobileSteps[index].toFixed(4));
-
-    const rect = processSteps[index].getBoundingClientRect();
-    const targetAnchor = window.innerHeight * 0.52;
-    const dist = Math.abs((rect.top + rect.height * 0.4) - targetAnchor);
-    const proximity = Math.max(0, 1 - dist / (window.innerHeight * 0.65));
-    if (proximity > bestScore) {
-      bestScore = proximity;
-      bestIndex = index;
-    }
-  });
-
-  processSection.dataset.active = String(bestIndex + 1);
-  processSteps.forEach((step, index) => {
-    step.classList.toggle('is-active', index === bestIndex);
-  });
-
-  const moving =
-    Math.abs(mobileTarget - mobileProgress) > 0.0008 ||
-    mobileSteps.some((value, index) => Math.abs(value - mobileStepTargets[index]) > 0.0008);
-
-  if (moving) {
-    mobileFrame = requestAnimationFrame(animateMobileProcess);
-  } else {
-    mobileTime = 0;
-  }
-}
-
-function setMobileProcessTargets() {
-  const copy = processSection.querySelector('.process-copy');
-  if (!copy) return;
-  const rect = copy.getBoundingClientRect();
-  const scrollStart = window.innerHeight * 0.62;
-  const totalRange = Math.max(rect.height - window.innerHeight * 0.25, 1);
-  mobileTarget = clamp((scrollStart - rect.top) / totalRange);
-
-  mobileStepTargets = processSteps.map((step) => {
-    const box = step.getBoundingClientRect();
-    const stepStart = window.innerHeight * 0.82;
-    const stepRange = Math.max(box.height * 0.72, window.innerHeight * 0.28);
-    return clamp((stepStart - box.top) / stepRange);
-  });
-
-  if (!mobileFrame) {
-    mobileFrame = requestAnimationFrame(animateMobileProcess);
-  }
-}
-
   let codeChars=[];
   let codeCaret=null;
   let codeVisible=-1;
