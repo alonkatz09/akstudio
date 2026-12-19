@@ -436,25 +436,9 @@ section:not(#hero) { scroll-margin-top: 85px; }
   #services .icon-box { margin-bottom: 10px; }
   #services .srv-card h3 { font-size: 1.05rem; line-height: 1.35; }
   #services .srv-card p { font-size: .93rem; line-height: 1.65; }
-  #process .proc-step {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
   #process .process-visual-col, #process .process-mobile-visual { display: none !important; }
-  #process, #process * {
-    animation: none !important;
-    transition: none !important;
-  }
-  #process .rv, #process .proc-step {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
   #process .proc-label { color: var(--ink); }
   #process .proc-num-wrap { display: inline-flex !important; }
-  #process .timeline-spine, #process .proc-step::before { display: none; }
-  #process .process-copy { padding-right: 0; }
   #contact { padding: 38px 20px; }
   .form-wrap, .land-card, .cmp-card { padding: 24px; }
   .new-portfolio-grid { gap: 34px; }
@@ -886,7 +870,11 @@ section:not(#hero) { scroll-margin-top: 85px; }
 #faq .rv { transform: none; opacity: 1; transition: none; }
 
 @media (max-width: 768px) {
-  #process .process-copy { position: relative; padding-right: 30px; }
+  #process .process-copy {
+    position: relative;
+    padding-right: 32px;
+    transform: translateZ(0);
+  }
   #process .timeline-spine {
     display: block;
     position: absolute;
@@ -896,44 +884,50 @@ section:not(#hero) { scroll-margin-top: 85px; }
     width: 3px;
     border-radius: 999px;
     background: rgba(40, 84, 188, .15);
+    overflow: hidden;
   }
   #process .timeline-progress {
     width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(to bottom, var(--royal), #4d79e0);
-    box-shadow: 0 0 10px rgba(40, 84, 188, .28);
-    transform: scale3d(1, var(--timeline-progress, 0), 1);
-    transform-origin: top;
+    background: linear-gradient(to bottom, var(--royal), #5882e8);
+    box-shadow: 0 0 10px rgba(40, 84, 188, .25);
+    transform: translate3d(0, 0, 0) scale3d(1, var(--timeline-progress, 0), 1);
+    transform-origin: top center;
+    backface-visibility: hidden;
     will-change: transform;
-    transition: transform .08s linear !important;
+    transition: transform 90ms cubic-bezier(.22, 1, .36, 1) !important;
   }
   #process .proc-step {
     position: relative;
-    opacity: calc(.55 + var(--step-progress, 0) * .45) !important;
-    transform: translate3d(0, calc((1 - var(--step-progress, 0)) * 8px), 0) !important;
+    opacity: calc(.48 + var(--step-progress, 0) * .52) !important;
+    transform: translate3d(0, calc((1 - var(--step-progress, 0)) * 10px), 0) !important;
     filter: none !important;
+    backface-visibility: hidden;
     will-change: transform, opacity;
-    transition: opacity .24s ease-out, transform .24s ease-out !important;
+    transition: opacity .35s cubic-bezier(.22, 1, .36, 1), transform .35s cubic-bezier(.22, 1, .36, 1) !important;
   }
-  #process .proc-step.is-active { opacity: 1 !important; filter: none !important; }
+  #process .proc-step.is-active {
+    opacity: 1 !important;
+    filter: none !important;
+  }
   #process .proc-step::before {
     content: "";
     display: block;
     position: absolute;
-    right: -25px;
+    right: -26px;
     top: 22px;
     width: 10px;
     height: 10px;
     border: 2px solid #9ab2e6;
     border-radius: 50%;
     background: var(--paper);
-    transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
+    transition: background-color .28s cubic-bezier(.22, 1, .36, 1), border-color .28s cubic-bezier(.22, 1, .36, 1), transform .28s cubic-bezier(.22, 1, .36, 1);
   }
   #process .proc-step.is-active::before {
     background: var(--royal);
     border-color: var(--royal);
-    transform: scale(1.15);
+    transform: scale(1.18);
   }
 }
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
@@ -1052,18 +1046,18 @@ section:not(#hero) { scroll-margin-top: 85px; }
   #process .timeline-spine { display: block; right: 8px; }
   #process .timeline-progress {
     height: 100%;
-    transform-origin: top;
-    transform: scale3d(1, var(--timeline-progress, 0), 1);
-    transition: transform .08s linear !important;
-    box-shadow: 0 0 10px rgba(40, 84, 188, .28);
+    transform-origin: top center;
+    transform: translate3d(0, 0, 0) scale3d(1, var(--timeline-progress, 0), 1);
+    transition: transform 90ms cubic-bezier(.22, 1, .36, 1) !important;
+    box-shadow: 0 0 10px rgba(40, 84, 188, .25);
   }
   #process .proc-step {
-    opacity: calc(.55 + var(--step-progress, 0) * .45) !important;
-    transform: translate3d(0, calc((1 - var(--step-progress, 0)) * 8px), 0) !important;
+    opacity: calc(.48 + var(--step-progress, 0) * .52) !important;
+    transform: translate3d(0, calc((1 - var(--step-progress, 0)) * 10px), 0) !important;
     filter: none !important;
     will-change: transform, opacity;
   }
-  #process .proc-step::before { display: block; right: -27px; }
+  #process .proc-step::before { display: block; right: -26px; }
 }
 
 /* Contact and footer share one continuous final card. */
@@ -1135,10 +1129,3 @@ section:not(#hero) { scroll-margin-top: 85px; }
   #about .about-card { grid-template-columns: 1fr; text-align: center; }
   #about .about-pills { justify-content: center; }
 }
-```[cite: 1]
-
----
-
-### עדכון קטן ב־JS של `index.html` (להחלקת בר ההתקדמות במובייל)
-
-בתוך סקריפט `animateMobileProcess` ב־`index.html`, החלף את `const amount = ...` ל־`const amount = reduceProcessMotion.matches ? 1 : 1 - Math.exp(-dt / 55);` כדי שהתנועה תעקוב אחרי הגלילה במובייל בצורה רציפה ומהירה יותר ללא השהיה מורגשת[cite: 2].
