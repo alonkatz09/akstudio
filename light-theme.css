@@ -3173,3 +3173,19 @@ html.process-phone-mode #process .process-phone-progress-count {
     #landing .puzzle-piece > span { font-size: .62rem; }
     #landing .puzzle-copy h3 { font-size: 1.44rem; }
 }
+
+@media (max-width: 600px) {
+    #landing .land-text h2 {
+        color: var(--royal, #2854bc);
+        -webkit-text-fill-color: var(--royal, #2854bc);
+    }
+
+    #landing .land-text p {
+        font-size: clamp(.9rem, 3.8vw, 1.01rem);
+    }
+
+    #landing .landing-puzzle {
+        position: relative;
+        top: clamp(14px, 2.2vh, 22px);
+    }
+}
