@@ -4290,7 +4290,7 @@
             <div class="landing-intro">
                 <div class="land-text">
                     <h2 id="landing-heading">למה העסק שלך צריך דף נחיתה?</h2>
-                    <p>דף נחיתה מרכז את מה שחשוב על העסק ומחבר בין הקמפיין ללקוח. הוא מסביר מה מציעים ומכוון לצעד הבא. כשהמסר ממוקד וברור, קל יותר להפוך עניין לפנייה — <strong class="landing-emphasis">וזה בדיוק החלק שחסר.</strong></p>
+                    <p>דף נחיתה מרכז את מה שחשוב על העסק ומחבר בין הקמפיין ללקוח. הוא מסביר מה מציעים ומכוון לצעד הבא. כשהמסר ממוקד וברור, קל יותר להפוך עניין לפנייה </p>
                 </div>
                 <div class="landing-puzzle">
                     <div class="puzzle-board" id="puzzleBoard" role="img" aria-label="פאזל: קמפיינים, תוכן וקהל מתחברים לדף נחיתה">
@@ -5566,14 +5566,17 @@
             // The impact ripples through the outside tiles with a smaller, quick tremor.
             timeline.to(outerPieces, {
                 xPercent: .45, yPercent: -.4, rotation: .7,
+                scale: 1.05,
                 duration: .07, ease: 'power2.inOut', stagger: { each: .006, from: 'center' }
             }, centerDrop + .42);
             timeline.to(outerPieces, {
                 xPercent: -.28, yPercent: .22, rotation: -.38,
+                scale: 1.05,
                 duration: .07, ease: 'power2.inOut', stagger: { each: .006, from: 'center' }
             }, centerDrop + .49);
             timeline.to(outerPieces, {
                 xPercent: 0, yPercent: 0, rotation: 0,
+                scale: 1.05,
                 duration: .09, ease: 'power2.out', stagger: { each: .006, from: 'center' }
             }, centerDrop + .56);
             timeline.to('.puzzle-highlight i', { scaleX: 1, duration: .14, ease: 'power2.out' }, centerDrop + .82);
