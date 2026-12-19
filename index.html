@@ -26,28 +26,28 @@
 <meta name="twitter:image" content="https://akstudio.co.il/logo.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
 /* ── RESET & BASE ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#05070d;
-  --s1:#0d1117;
-  --s2:#161c2b;
-  --s3:#1e2538;
-  --glass:rgba(13,17,23,0.75);
-  --glass2:rgba(22,28,43,0.8);
-  --txt:#f0f4fa;
-  --muted:#8899aa;
-  --subtle:#4a5568;
-  --blue:#3c8cff;
-  --blue2:#5ba3ff;
+  --bg:#f8f5ed;
+  --s1:#fffdf8;
+  --s2:#f0ece2;
+  --s3:#e5dfd2;
+  --glass:rgba(255,253,248,0.75);
+  --glass2:rgba(239,236,227,0.8);
+  --txt:#172b50;
+  --muted:#47566c;
+  --subtle:#59677a;
+  --blue:#2455a4;
+  --blue2:#2455a4;
   --teal:#2dd4bf;
   --teal2:#5eead4;
   --glow:rgba(36, 36, 36, 0.18);
   --glow2:rgba(60,140,255,0.08);
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(255,255,255,0.13);
+  --border:rgba(30,49,78,0.07);
+  --border2:rgba(30,49,78,0.13);
   --radius:14px;
   --radius-lg:20px;
   --ease:cubic-bezier(0.22,1,0.36,1);
@@ -55,7 +55,7 @@
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);color:var(--txt);
-  font-family:'Noto Sans Hebrew',sans-serif;
+  font-family:'Rubik',sans-serif;
   font-weight:400;line-height:1.6;
   overflow-x:hidden;direction:rtl;
 }
@@ -68,16 +68,6 @@ body::after{
 }
 
 
-
-/* ── CURSOR GLOW ── */
-#cursor-glow{
-  position:fixed;width:320px;height:320px;border-radius:50%;
-  background:radial-gradient(circle,rgba(60,140,255,.06) 0%,transparent 70%);
-  pointer-events:none;z-index:0;
-  transform:translate(-50%,-50%);
-  transition:opacity .4s;
-  opacity:0;
-}
 
 /* ── AMBIENT GLOWS ── */
 .ambient{
@@ -107,7 +97,7 @@ body::after{
   position:fixed;top:16px;left:50%;
   transform:translateX(-50%) translateY(-8px);
   width:min(calc(100% - 32px),1140px);
-  background:rgba(5,7,13,0.6);
+  background:rgba(248,245,237,0.6);
   backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
   border:1px solid var(--border);
   border-radius:999px;
@@ -118,17 +108,17 @@ body::after{
   transition:opacity .5s var(--ease),transform .5s var(--ease),background .3s;
 }
 #nav.in{opacity:1;transform:translateX(-50%) translateY(0)}
-#nav.scrolled{background:rgba(5,7,13,0.88)}
+#nav.scrolled{background:rgba(248,245,237,0.88)}
 .nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
 .nav-logo img{height:38px;width:auto}
 .nav-links{display:flex;align-items:center;gap:4px;list-style:none;flex:1;justify-content:center}
 .nav-links a{
-  color:rgba(240,244,250,.65);text-decoration:none;
+  color:rgba(30,49,78,.65);text-decoration:none;
   font-size:.82rem;font-weight:500;padding:7px 14px;
   border-radius:999px;
   transition:color .2s,background .2s;
 }
-.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.nav-links a:hover{color:var(--txt);background:rgba(30,49,78,.06)}
 .nav-cta{
   background:var(--blue);color:#fff;
   padding:9px 22px;border-radius:999px;
@@ -142,27 +132,27 @@ body::after{
   cursor:pointer;padding:8px;border-radius:10px;
   transition:background .2s;flex-shrink:0;
 }
-.hamburger:hover{background:rgba(255,255,255,.06)}
+.hamburger:hover{background:rgba(30,49,78,.06)}
 .hamburger span{display:block;width:22px;height:2px;background:var(--txt);border-radius:2px;transition:all .3s var(--ease)}
 .mobile-menu{
   display:none;position:fixed;inset:0;
-  background:rgba(5,7,13,.97);backdrop-filter:blur(20px);
+  background:rgba(248,245,237,.97);backdrop-filter:blur(20px);
   z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:8px;
 }
 .mobile-menu.open{display:flex}
 .mobile-menu a{
-  color:rgba(240,244,250,.8);text-decoration:none;font-size:1.4rem;font-weight:600;
+  color:rgba(30,49,78,.8);text-decoration:none;font-size:1.4rem;font-weight:600;
   padding:14px 40px;border-radius:14px;transition:background .2s,color .2s;
 }
-.mobile-menu a:hover{background:rgba(255,255,255,.06);color:var(--txt)}
+.mobile-menu a:hover{background:rgba(30,49,78,.06);color:var(--txt)}
 .mobile-close{
   position:absolute;top:24px;left:24px;
   width:44px;height:44px;border-radius:50%;
-  background:rgba(255,255,255,.08);border:none;cursor:pointer;
+  background:rgba(30,49,78,.08);border:none;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   color:var(--txt);font-size:1.4rem;transition:background .2s;
 }
-.mobile-close:hover{background:rgba(255,255,255,.15)}
+.mobile-close:hover{background:rgba(30,49,78,.15)}
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    HERO
@@ -183,10 +173,10 @@ body::after{
   position:absolute;inset:0;
   background:linear-gradient(
     to top,
-    rgba(5,7,13,1) 0%,
-    rgba(5,7,13,.7) 35%,
-    rgba(5,7,13,.2) 70%,
-    rgba(5,7,13,.15) 100%
+    rgba(248,245,237,1) 0%,
+    rgba(248,245,237,.7) 35%,
+    rgba(248,245,237,.2) 70%,
+    rgba(248,245,237,.15) 100%
   );
 }
 .hero-content{
@@ -219,7 +209,7 @@ body::after{
   color:var(--blue2);
 }
 .hero-sub{
-  color:rgba(240,244,250,.72);
+  color:rgba(30,49,78,.72);
   font-size:clamp(.9rem,1.4vw,1.08rem);
   max-width:580px;line-height:1.75;
   margin-bottom:36px;
@@ -234,16 +224,11 @@ body::after{
   background:var(--blue);color:#fff;
   padding:14px 28px;border-radius:999px;
   font-size:.92rem;font-weight:700;text-decoration:none;
-  box-shadow:0 4px 32px rgba(60,140,255,.35);
-  transition:transform .3s var(--ease),box-shadow .3s;
-  animation:pulse-btn 2.8s ease-in-out infinite;
+  box-shadow:0 4px 28px rgba(60,140,255,.32);
+  transition:transform .3s var(--ease),box-shadow .3s,background .2s;
   position:relative;
   overflow:hidden;
   isolation:isolate;
-}
-@keyframes pulse-btn{
-  0%,100%{box-shadow:0 4px 32px rgba(60,140,255,.35)}
-  50%{box-shadow:0 4px 40px rgba(60,140,255,.65),0 0 0 6px rgba(60,140,255,.12)}
 }
 .btn-hero-primary::after,
 .btn-cta.btn-animated::after{
@@ -252,38 +237,38 @@ body::after{
   top:0;
   bottom:0;
   right:-45%;
-  width:38%;
-  background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);
+  width:36%;
+  background:linear-gradient(115deg,rgba(30,49,78,0) 0%,rgba(30,49,78,.28) 50%,rgba(30,49,78,0) 100%);
   transform:skewX(-22deg);
-  animation:btn-sweep 2.8s ease-in-out infinite;
+  animation:btn-sweep 4.5s ease-in-out infinite;
   pointer-events:none;
   z-index:-1;
 }
 @keyframes btn-sweep{
-  0%,45%{right:-45%;opacity:0}
-  50%{opacity:.8}
+  0%,65%{right:-45%;opacity:0}
+  70%{opacity:.7}
   100%{right:140%;opacity:0}
 }
-.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(60,140,255,.5);animation:none}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(60,140,255,.48);background:#4b96ff}
 .btn-hero-primary svg{transition:transform .3s var(--ease)}
 .btn-hero-primary:hover svg{transform:translateX(-4px)}
 .btn-hero-ghost{
   display:inline-flex;align-items:center;gap:8px;
-  border:1px solid rgba(255,255,255,.18);color:rgba(240,244,250,.75);
+  border:1px solid rgba(30,49,78,.18);color:rgba(30,49,78,.75);
   padding:11px 22px;border-radius:999px;
   font-size:.85rem;font-weight:500;text-decoration:none;
   backdrop-filter:blur(8px);
   transition:transform .3s var(--ease),border-color .3s,background .3s;
 }
-.btn-hero-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.btn-hero-ghost:hover{transform:translateY(-2px);border-color:rgba(30,49,78,.35);background:rgba(30,49,78,.05)}
 .scroll-hint{
   position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
   z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;
-  color:rgba(255,255,255,.3);font-size:.7rem;letter-spacing:.1em;
+  color:rgba(30,49,78,.3);font-size:.7rem;letter-spacing:.1em;
   opacity:0;animation:fadeUp .6s var(--ease) 1.8s forwards;
 }
 .scroll-hint-line{
-  width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.25),transparent);
+  width:1px;height:40px;background:linear-gradient(to bottom,rgba(30,49,78,.25),transparent);
   animation:scrollLine 1.8s ease-in-out infinite;
 }
 @keyframes scrollLine{0%,100%{transform:scaleY(1);opacity:.4}50%{transform:scaleY(.5);opacity:.9}}
@@ -302,8 +287,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   padding:5px 14px;border-radius:999px;margin-bottom:16px;
 }
 .sec-header h2{
-  font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:800;
-  line-height:1.2;max-width:680px;margin:0 auto;
+  font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:900;
+  line-height:1.18;max-width:680px;margin:0 auto;
   background:linear-gradient(135deg,#fff 40%,var(--blue2) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
@@ -315,7 +300,7 @@ section{position:relative;z-index:1;padding:110px 32px}
 /* GLASS CARD */
 .gc{
   background: 
-    linear-gradient(rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.82)) padding-box, 
+    linear-gradient(rgba(255,253,248, 0.82), rgba(255,253,248, 0.82)) padding-box, 
     radial-gradient(circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(91, 163, 255, 0.35) 0%, transparent 60%) border-box,
     linear-gradient(var(--border), var(--border)) border-box;
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
@@ -326,7 +311,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   transform:translateY(-3px);
   box-shadow:0 24px 60px rgba(0,0,0,.45);
   background: 
-    linear-gradient(rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.82)) padding-box, 
+    linear-gradient(rgba(255,253,248, 0.82), rgba(255,253,248, 0.82)) padding-box, 
     radial-gradient(circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(91, 163, 255, 0.45) 0%, transparent 60%) border-box,
     linear-gradient(var(--border2), var(--border2)) border-box;
 }
@@ -373,7 +358,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   transform:translateY(-4px);
   box-shadow:0 0 40px rgba(60,140,255,.15),0 20px 50px rgba(60,140,255,.1);
   background: 
-    linear-gradient(rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.82)) padding-box, 
+    linear-gradient(rgba(255,253,248, 0.82), rgba(255,253,248, 0.82)) padding-box, 
     radial-gradient(circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(91, 163, 255, 0.5) 0%, transparent 60%) border-box,
     linear-gradient(rgba(60, 140, 255, 0.35), rgba(60, 140, 255, 0.35)) border-box;
 }
@@ -399,21 +384,59 @@ section{position:relative;z-index:1;padding:110px 32px}
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    SECTION 4 — ABOUT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-#about .about-card{padding:56px 60px;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+#about .about-card{padding:52px 56px;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
 .about-logo{
-  width: 160px;        /* גודל העיגול */
-  height: 160px;
+  width: 156px;
+  height: 156px;
   border-radius: 50%;
-  overflow: hidden;    /* זה מה שחותך לעיגול */
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 2px solid rgba(91,163,255,.28);
+  box-shadow: 0 0 0 6px rgba(60,140,255,.06), 0 18px 40px rgba(0,0,0,.45);
+  flex-shrink: 0;
 }
 
 .about-logo img{
   width: 100%;
   height: 100%;
-  object-fit: cover;   /* זה מה שממלא את העיגול בלי לעוות */
+  object-fit: cover;
+}
+.about-text h2{
+  font-size:clamp(1.5rem,2.7vw,2.05rem);
+  font-weight:900;
+  line-height:1.22;
+  margin-bottom:16px;
+  color:#fff;
+}
+.about-text p{
+  color:rgba(30,49,78,.78);
+  line-height:1.82;
+  font-size:.98rem;
+  margin-bottom:12px;
+}
+.about-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+.about-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(60,140,255,.08);
+  border:1px solid rgba(60,140,255,.18);
+  color:var(--txt);
+  font-size:.82rem;
+  font-weight:500;
+}
+.about-pill svg{color:var(--blue2);flex-shrink:0}
+@media(max-width:860px){
+  .about-pills{justify-content:center}
 }
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    SECTION 5 — COMPARE
@@ -425,16 +448,11 @@ section{position:relative;z-index:1;padding:110px 32px}
 .cmp-card.dim .cmp-list li{text-decoration:line-through;text-decoration-color:rgba(255,80,80,.5)}
 .cmp-feat{
   background: 
-    linear-gradient(rgba(13, 17, 23, 0.82), rgba(13, 17, 23, 0.82)) padding-box, 
+    linear-gradient(rgba(255,253,248, 0.86), rgba(255,253,248, 0.86)) padding-box, 
     radial-gradient(circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(91, 163, 255, 0.45) 0%, transparent 60%) border-box,
-    linear-gradient(rgba(60, 140, 255, 0.3), rgba(60, 140, 255, 0.3)) border-box !important;
-  box-shadow:0 0 0 1px rgba(60,140,255,.12),0 20px 60px rgba(60,140,255,.1);
+    linear-gradient(rgba(60, 140, 255, 0.38), rgba(60, 140, 255, 0.38)) border-box !important;
+  box-shadow:0 0 0 1px rgba(60,140,255,.16),0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(60,140,255,.08);
   position:relative;
-  animation:pulse-ring 2.8s ease-in-out infinite;
-}
-@keyframes pulse-ring{
-  0%,100%{box-shadow:0 0 0 1px rgba(60,140,255,.12),0 20px 60px rgba(60,140,255,.1)}
-  50%{box-shadow:0 0 0 4px rgba(60,140,255,.18),0 0 0 8px rgba(60,140,255,.06),0 20px 60px rgba(60,140,255,.18)}
 }
 .cmp-badge{
   position:absolute;top:-13px;right:50%;transform:translateX(50%);
@@ -545,8 +563,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   background:
     radial-gradient(circle at 24% 18%,rgba(91,163,255,.12),transparent 34%),
     radial-gradient(circle at 82% 76%,rgba(37,99,235,.09),transparent 32%),
-    linear-gradient(145deg,rgba(13,17,23,.9),rgba(13,17,23,.6));
-  border:1px solid rgba(255,255,255,.09);
+    linear-gradient(145deg,rgba(255,253,248,.9),rgba(255,253,248,.6));
+  border:1px solid rgba(30,49,78,.09);
   border-radius:var(--radius-lg);
   box-shadow:0 26px 80px rgba(0,0,0,.42),0 0 54px rgba(37,99,235,.1);
   backdrop-filter:blur(24px);
@@ -571,7 +589,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   position:absolute;
   inset:1px;
   border-radius:inherit;
-  background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 32%,rgba(37,99,235,.14) 100%);
+  background:linear-gradient(135deg,rgba(30,49,78,.12),transparent 32%,rgba(37,99,235,.14) 100%);
   opacity:.42;
   pointer-events:none;
 }
@@ -599,7 +617,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   vector-effect:non-scaling-stroke;
 }
 .process-border-base{
-  stroke:rgba(255,255,255,.12);
+  stroke:rgba(30,49,78,.12);
   stroke-width:1.1;
 }
 .process-border-progress{
@@ -623,17 +641,17 @@ section{position:relative;z-index:1;padding:110px 32px}
   height:100%;
   color:var(--process-blue-soft);
   opacity:0;
-  transform:scale(.94);
-  filter:blur(6px);
+  transform:translateY(10px) scale(.97);
+  filter:blur(3px);
   pointer-events:none;
-  transition:opacity .34s var(--ease),transform .34s var(--ease),filter .34s var(--ease);
+  transition:opacity .44s var(--ease),transform .48s var(--ease),filter .44s var(--ease);
 }
 #process[data-active="1"] .scene-research,
 #process[data-active="2"] .scene-design,
 #process[data-active="3"] .scene-code,
 #process[data-active="4"] .scene-launch{
   opacity:1;
-  transform:scale(1);
+  transform:translateY(0) scale(1);
   filter:blur(0);
 }
 .scene-line,
@@ -648,7 +666,7 @@ section{position:relative;z-index:1;padding:110px 32px}
 }
 .blueprint-shell{
   fill:none;
-  stroke:rgba(255,255,255,.24);
+  stroke:rgba(30,49,78,.24);
   stroke-width:1;
 }
 .blueprint-block-line{
@@ -658,7 +676,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   vector-effect:non-scaling-stroke;
   stroke-dasharray:1;
   stroke-dashoffset:calc(1 - var(--blueprint-progress,.01));
-  filter:drop-shadow(0 0 5px rgba(255,255,255,.16)) drop-shadow(0 0 10px rgba(37,99,235,.18));
+  filter:drop-shadow(0 0 5px rgba(30,49,78,.16)) drop-shadow(0 0 10px rgba(37,99,235,.18));
 }
 .blueprint-label{
   fill:rgba(232,240,255,.86);
@@ -672,8 +690,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   inset:8% 5%;
   border:1px solid rgba(148,197,255,.18);
   border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 38px rgba(37,99,235,.1);
+  background:linear-gradient(180deg,rgba(30,49,78,.075),rgba(30,49,78,.025));
+  box-shadow:inset 0 1px 0 rgba(30,49,78,.08),0 0 38px rgba(37,99,235,.1);
   overflow:hidden;
 }
 .mockup-toolbar{
@@ -682,7 +700,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   align-items:center;
   gap:7px;
   padding:0 14px;
-  border-bottom:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(30,49,78,.08);
 }
 .mockup-dot{width:7px;height:7px;border-radius:50%;background:rgba(147,197,253,.44)}
 .mockup-artboard{
@@ -692,7 +710,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   border-radius:16px;
   background-image:radial-gradient(rgba(147, 197, 253, 0.15) 1px, transparent 1px);
   background-size:16px 16px;
-  background-color:rgba(5,7,13,.55);
+  background-color:rgba(248,245,237,.55);
   background-position:center;
 }
 .mock-headline,
@@ -704,19 +722,19 @@ section{position:relative;z-index:1;padding:110px 32px}
 }
 .mock-palette {
   position: absolute;
-  top: 24px;
-  left: 28px;
+  top: 20px;
+  left: 20px;
   display: flex;
   gap: 6px;
-  opacity: calc(.15 + var(--mock-progress,0) * .85);
-  transform: translateY(calc((1 - var(--mock-progress,0)) * -20px));
-  transition: opacity .4s var(--ease), transform .4s var(--ease);
+  opacity: calc(.2 + var(--mock-progress,0) * .8);
+  transform: translateY(calc((1 - var(--mock-progress,0)) * -12px));
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 .mock-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.15);
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(30,49,78,0.18);
 }
 .mock-sw-1 { background: var(--process-blue); }
 .mock-sw-2 { background: var(--process-cyan); }
@@ -725,85 +743,88 @@ section{position:relative;z-index:1;padding:110px 32px}
 
 .mock-type-row {
   position: absolute;
-  top: 22px;
-  left: 120px;
+  top: 18px;
+  right: 20px;
   display: flex;
   gap: 10px;
-  align-items: center;
-  opacity: calc(.15 + var(--mock-progress,0) * .85);
-  transform: translateY(calc((1 - var(--mock-progress,0)) * -20px));
-  transition: opacity .4s var(--ease) 0.05s, transform .4s var(--ease) 0.05s;
+  align-items: baseline;
+  opacity: calc(.2 + var(--mock-progress,0) * .8);
+  transform: translateY(calc((1 - var(--mock-progress,0)) * -12px));
+  transition: opacity .35s var(--ease) 0.05s, transform .35s var(--ease) 0.05s;
 }
 .mock-font {
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(30,49,78, 0.78);
 }
 .mock-font-1 {
   font-family: Georgia, serif;
   font-style: italic;
 }
 .mock-font-2 {
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Rubik', ui-sans-serif, system-ui, sans-serif;
 }
 .mock-headline{
-  top:42px;
-  right:30px;
-  width:55%;
-  transform:translateY(calc((1 - var(--mock-progress,0)) * -34px));
+  top:64px;
+  right:20px;
+  left:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:9px;
+  transform:translateY(calc((1 - var(--mock-progress,0)) * -18px));
 }
 .mock-headline span{
   display:block;
-  height:1.5px;
+  height:8px;
+  width:84%;
   border-radius:999px;
-  margin-bottom:12px;
-  background:rgba(255, 255, 255, 0.35);
-  box-shadow: none;
+  background:linear-gradient(90deg, rgba(30,49,78, 0.85), rgba(147, 197, 253, 0.55));
 }
-.mock-headline span:nth-child(2){width:74%;opacity:.62}
-.mock-headline span:nth-child(3){width:48%;opacity:.38}
+.mock-headline span:nth-child(2){width:62%;height:6px;opacity:.58;background:rgba(219, 234, 254, 0.55)}
+.mock-headline span:nth-child(3){width:40%;height:5px;opacity:.34;background:rgba(219, 234, 254, 0.45)}
 .mock-card{
-  left:28px;
-  bottom:40px;
-  width:33%;
-  height:118px;
-  border:1px solid rgba(255, 255, 255, 0.12);
-  border-radius:14px;
-  background:rgba(255, 255, 255, 0.03);
+  left:20px;
+  bottom:22px;
+  width:42%;
+  height:96px;
+  border:1px solid rgba(148, 197, 255, 0.22);
+  border-radius:12px;
+  background:rgba(30,49,78, 0.04);
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
-  transform:translateX(calc((1 - var(--mock-progress,0)) * -72px)) scale(calc(.9 + var(--mock-progress,0) * .1));
-  box-shadow:0 18px 34px rgba(0,0,0,.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transform:translateX(calc((1 - var(--mock-progress,0)) * -32px)) scale(calc(.94 + var(--mock-progress,0) * .06));
+  box-shadow:0 14px 28px rgba(0,0,0,.32), inset 0 1px 0 rgba(30,49,78, 0.06);
 }
 .mock-card::before,
 .mock-card::after{
   content:"";
   position:absolute;
-  right:16px;
-  left:16px;
-  height:1.5px;
+  right:14px;
+  height:5px;
   border-radius:999px;
-  background:rgba(255, 255, 255, 0.25);
+  background:rgba(219, 234, 254, 0.35);
 }
-.mock-card::before{top:22px;width:48%}
-.mock-card::after{top:46px;width:72%}
+.mock-card::before{top:20px;width:54%}
+.mock-card::after{top:38px;width:72%;opacity:.55}
 .mock-cta{
-  top:50%;
-  right:50%;
-  width:138px;
-  height:44px;
+  right:20px;
+  bottom:42px;
+  width:118px;
+  height:38px;
   border-radius:999px;
   background:var(--process-blue);
-  transform:translate(50%,-50%) scale(calc(.62 + var(--mock-progress,0) * .38));
-  box-shadow:0 0 calc(16px + var(--mock-progress,0) * 34px) rgba(37,99,235,.62),0 10px 28px rgba(0,0,0,.34);
-  overflow:hidden;
+  transform:scale(calc(.82 + var(--mock-progress,0) * .18));
+  transform-origin:center;
+  box-shadow:0 0 calc(12px + var(--mock-progress,0) * 24px) rgba(37,99,235,.55),0 10px 24px rgba(0,0,0,.32);
+  overflow:visible;
 }
 .mock-cta::before{
   content:"";
   position:absolute;
-  inset:16px 34px;
+  inset:14px 26px;
   border-radius:999px;
-  background:rgba(255,255,255,.72);
+  background:rgba(30,49,78,.78);
 }
 /* Figma selection handles */
 .figma-handle {
@@ -884,7 +905,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.45) 50%,
+    rgba(30,49,78, 0.45) 50%,
     transparent
   );
   transform: skewX(-25deg);
@@ -899,15 +920,15 @@ section{position:relative;z-index:1;padding:110px 32px}
 }
 .figma-cursor {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  bottom: 48px;
+  right: 68px;
   z-index: 15;
   pointer-events: none;
   display: flex;
   align-items: center;
   gap: 4px;
   opacity: 0;
-  transform: translate(110px, 80px) scale(1);
+  transform: translate(-60px, -45px) scale(1);
   transition: opacity 0.5s var(--ease);
 }
 .cursor-label {
@@ -916,31 +937,29 @@ section{position:relative;z-index:1;padding:110px 32px}
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 8px;
   font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 2px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  padding: 2px 6px;
+  border-radius: 3px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  white-space: nowrap;
 }
 #process[data-active="2"] .figma-cursor {
-  animation: figma-cursor-move 3.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation: figma-cursor-move 3.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }
 @keyframes figma-cursor-move {
   0% {
-    transform: translate(110px, 80px) scale(1);
+    transform: translate(-60px, -45px) scale(1);
     opacity: 0;
   }
   15% {
     opacity: 1;
   }
   50% {
-    /* Land on the center of the CTA */
     transform: translate(0px, 0px) scale(1);
   }
   55% {
-    /* Press down / click */
-    transform: translate(0px, 0px) scale(0.85);
+    transform: translate(0px, 0px) scale(0.86);
   }
   65% {
-    /* Release */
     transform: translate(0px, 0px) scale(1);
   }
   85% {
@@ -957,8 +976,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   overflow:hidden;
   border:1px solid rgba(148,197,255,.16);
   border-radius:16px;
-  background:linear-gradient(180deg,rgba(9,13,22,.96),rgba(5,7,13,.92));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 44px rgba(37,99,235,.12);
+  background:linear-gradient(180deg,rgba(248,245,237,.96),rgba(248,245,237,.92));
+  box-shadow:inset 0 1px 0 rgba(30,49,78,.07),0 0 44px rgba(37,99,235,.12);
 }
 .compiler-top{
   height:36px;
@@ -966,8 +985,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   align-items:center;
   gap:7px;
   padding:0 14px;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.035);
+  border-bottom:1px solid rgba(30,49,78,.08);
+  background:rgba(30,49,78,.035);
 }
 .compiler-dot{
   width:8px;
@@ -1088,13 +1107,13 @@ section{position:relative;z-index:1;padding:110px 32px}
 .laptop-screen {
   width: 100%;
   height: 90%;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(30,49,78, 0.03);
+  border: 1px solid rgba(30,49,78, 0.15);
   border-radius: 12px;
   padding: 6px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(30,49,78, 0.05);
   overflow: hidden;
 }
 
@@ -1102,8 +1121,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   width: 114%;
   height: 6%;
   margin-left: -7%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(30,49,78, 0.15), rgba(30,49,78, 0.02));
+  border: 1px solid rgba(30,49,78, 0.2);
   border-radius: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
@@ -1112,13 +1131,13 @@ section{position:relative;z-index:1;padding:110px 32px}
 .device-phone .phone-screen {
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(30,49,78, 0.03);
+  border: 1.5px solid rgba(30,49,78, 0.2);
   border-radius: 24px;
   padding: 8px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(30,49,78, 0.05);
   overflow: hidden;
   position: relative;
 }
@@ -1174,7 +1193,7 @@ section{position:relative;z-index:1;padding:110px 32px}
 .site-menu {
   width: 30px;
   height: 1.5px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(30,49,78, 0.35);
   position: relative;
 }
 .site-menu::before {
@@ -1183,7 +1202,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   top: -4px;
   width: 100%;
   height: 1.5px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(30,49,78, 0.35);
 }
 
 .site-hero {
@@ -1207,7 +1226,7 @@ section{position:relative;z-index:1;padding:110px 32px}
   width: 45%;
   height: 2px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(30,49,78, 0.4);
   margin-bottom: 14px;
 }
 
@@ -1234,8 +1253,8 @@ section{position:relative;z-index:1;padding:110px 32px}
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(30,49,78,0.06);
+  border: 1px solid rgba(30,49,78,0.12);
   margin-top: 10px;
 }
 
@@ -1259,7 +1278,7 @@ section{position:relative;z-index:1;padding:110px 32px}
 .site-hero-phone::after {
   width: 50%;
   height: 2px;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(30,49,78, 0.4);
 }
 
 /* The Launch Beams */
@@ -1400,16 +1419,16 @@ section{position:relative;z-index:1;padding:110px 32px}
   }
 }
 .proc-step{
-  min-height:80vh;
+  min-height:66vh;
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:flex-start;
   max-width:620px;
-  padding:9vh 0;
-  opacity:.2;
-  transform:translateY(18px);
-  transition:opacity .38s var(--ease),transform .38s var(--ease),filter .38s var(--ease);
+  padding:7vh 0;
+  opacity:.24;
+  transform:translateY(14px);
+  transition:opacity .42s var(--ease),transform .42s var(--ease),filter .42s var(--ease);
   filter:saturate(.55);
 }
 .proc-step.is-active{
@@ -1459,11 +1478,11 @@ section{position:relative;z-index:1;padding:110px 32px}
 }
 .proc-desc{
   max-width:560px;
-  color:rgba(240,244,250,.72);
+  color:rgba(30,49,78,.72);
   font-size:clamp(1rem,1.35vw,1.14rem);
   line-height:1.85;
 }
-.proc-step.is-active .proc-desc{color:rgba(240,244,250,.86)}
+.proc-step.is-active .proc-desc{color:rgba(30,49,78,.86)}
 .process-step-kicker{
   display:block;
   color:var(--process-blue-soft);
@@ -1523,11 +1542,11 @@ section{position:relative;z-index:1;padding:110px 32px}
   color: #fff;
   line-height: 1.25;
 }
-.new-portfolio-desc {
+.new-portfolio-sub {
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.65;
-  max-width: 380px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-top: -6px;
 }
 .new-portfolio-cta {
   display: inline-flex;
@@ -1622,15 +1641,15 @@ section{position:relative;z-index:1;padding:110px 32px}
   border:1px solid var(--border);border-radius:var(--radius);
   padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;
   cursor:pointer;text-align:right;
-  font-family:'Noto Sans Hebrew',sans-serif;
+  font-family:'Rubik',sans-serif;
   font-size:.95rem;font-weight:600;color:var(--txt);
   transition:background .25s,border-color .25s;
 }
-.faq-btn:hover{background:rgba(22,28,43,.9);border-color:var(--border2)}
+.faq-btn:hover{background:rgba(239,236,227,.9);border-color:var(--border2)}
 .faq-btn.open{border-radius:var(--radius) var(--radius) 0 0;border-bottom-color:transparent}
 .faq-icon{
   width:26px;height:26px;border-radius:50%;flex-shrink:0;
-  background:rgba(255,255,255,.07);
+  background:rgba(30,49,78,.07);
   display:flex;align-items:center;justify-content:center;
   color:var(--blue2);transition:transform .3s var(--ease),background .3s;
 }
@@ -1660,7 +1679,6 @@ section{position:relative;z-index:1;padding:110px 32px}
   transition:transform .3s var(--ease),box-shadow .3s;
 }
 .btn-cta.btn-animated{
-  animation:pulse-btn 2.8s ease-in-out infinite;
   position:relative;
   overflow:hidden;
   isolation:isolate;
@@ -1687,12 +1705,12 @@ section{position:relative;z-index:1;padding:110px 32px}
   border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;
 }
 .fg{margin-bottom:16px}
-.fg label{display:block;font-size:.79rem;font-weight:600;color:rgba(199,216,232,.7);margin-bottom:7px;letter-spacing:.02em}
+.fg label{display:block;font-size:.79rem;font-weight:600;color:rgba(45,62,85,.7);margin-bottom:7px;letter-spacing:.02em}
 .fg input,.fg textarea{
-  width:100%;background:rgba(5,7,13,.65);
+  width:100%;background:rgba(248,245,237,.65);
   border:1px solid var(--border);border-radius:10px;
   padding:12px 15px;color:var(--txt);
-  font-family:'Noto Sans Hebrew',sans-serif;font-size:.9rem;
+  font-family:'Rubik',sans-serif;font-size:.9rem;
   outline:none;resize:none;
   transition:border-color .3s,box-shadow .3s;
 }
@@ -1702,7 +1720,7 @@ section{position:relative;z-index:1;padding:110px 32px}
 .btn-submit{
   width:100%;background:var(--blue);color:#fff;border:none;cursor:pointer;
   padding:14px;border-radius:999px;
-  font-family:'Noto Sans Hebrew',sans-serif;font-size:.92rem;font-weight:700;
+  font-family:'Rubik',sans-serif;font-size:.92rem;font-weight:700;
   box-shadow:0 4px 24px rgba(60,140,255,.28);
   transition:transform .3s var(--ease),box-shadow .3s;
 }
@@ -1822,7 +1840,7 @@ footer{
     bottom: 12px;
     right: 8px;
     width: 2px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(30,49,78, 0.06);
     pointer-events: none;
     z-index: 1;
   }
@@ -1856,10 +1874,27 @@ footer{
     will-change: transform, opacity, filter;
 
     /* Continuous scroll-driven styling mapped to JS variable */
-    opacity: calc(0.15 + (var(--step-progress, 0) * 0.85)) !important;
-    transform: translateY(calc((1 - var(--step-progress, 0)) * 24px)) !important;
-    filter: blur(calc((1 - var(--step-progress, 0)) * 1.2px)) !important;
+    opacity: calc(0.22 + (var(--step-progress, 0) * 0.78)) !important;
+    transform: translateY(calc((1 - var(--step-progress, 0)) * 18px)) !important;
+    filter: blur(calc((1 - var(--step-progress, 0)) * 0.8px)) !important;
     transition: none !important;
+  }
+  .proc-step::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    right: -24px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--s2);
+    border: 2px solid rgba(91, 163, 255, 0.45);
+    z-index: 2;
+  }
+  .proc-step.is-active::before {
+    background: var(--blue);
+    border-color: #fff;
+    box-shadow: 0 0 12px rgba(60, 140, 255, 0.75);
   }
   .proc-step:last-child {
     margin-bottom: 0 !important;
@@ -2080,9 +2115,8 @@ footer{
   font-weight:700;
   text-decoration:none;
   border-radius:999px;
-  box-shadow:0 4px 28px rgba(60,140,255,.35);
-  transition:transform .3s var(--ease),box-shadow .3s,opacity .2s;
-  animation:pulse-btn 2.8s ease-in-out infinite;
+  box-shadow:0 4px 24px rgba(60,140,255,.32);
+  transition:transform .3s var(--ease),box-shadow .3s,background .2s;
   position:relative;
   overflow:hidden;
   isolation:isolate;
@@ -2091,18 +2125,17 @@ footer{
   content:"";
   position:absolute;
   top:0;bottom:0;right:-45%;
-  width:38%;
-  background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 100%);
+  width:36%;
+  background:linear-gradient(115deg,rgba(30,49,78,0) 0%,rgba(30,49,78,.28) 50%,rgba(30,49,78,0) 100%);
   transform:skewX(-22deg);
-  animation:btn-sweep 2.8s ease-in-out infinite;
+  animation:btn-sweep 4.5s ease-in-out infinite;
   pointer-events:none;
   z-index:-1;
 }
 .proc-launch-btn:hover{
   transform:translateY(-2px);
-  box-shadow:0 8px 36px rgba(60,140,255,.55);
-  animation:none;
-  opacity:.95;
+  box-shadow:0 8px 36px rgba(60,140,255,.5);
+  background:#4b96ff;
 }
 .proc-launch-btn svg{
   transition:transform .3s var(--ease);
@@ -2122,7 +2155,7 @@ footer{
   border-radius: var(--radius);
   background:
     radial-gradient(ellipse at 90% 50%, rgba(60,140,255,.05) 0%, transparent 60%),
-    rgba(13, 17, 23, 0.4);
+    rgba(255,253,248, 0.4);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(60, 140, 255, 0.15);
@@ -2216,17 +2249,17 @@ footer{
 .wa-chat-window{
   position:absolute;inset:8% 6%;
   border-radius:18px;
-  background:linear-gradient(180deg,rgba(9,13,22,.97),rgba(5,7,13,.92));
+  background:linear-gradient(180deg,rgba(248,245,237,.97),rgba(248,245,237,.92));
   border:1px solid rgba(148,197,255,.14);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 44px rgba(37,99,235,.1);
+  box-shadow:inset 0 1px 0 rgba(30,49,78,.07),0 0 44px rgba(37,99,235,.1);
   overflow:hidden;
   display:flex;flex-direction:column;
 }
 .wa-header{
   display:flex;align-items:center;gap:10px;
   padding:14px 16px;
-  background:rgba(255,255,255,.035);
-  border-bottom:1px solid rgba(255,255,255,.07);
+  background:rgba(30,49,78,.035);
+  border-bottom:1px solid rgba(30,49,78,.07);
   flex-shrink:0;
 }
 .wa-avatar{
@@ -2236,9 +2269,10 @@ footer{
   font:700 11px/1 ui-sans-serif,sans-serif;color:#fff;
   flex-shrink:0;
 }
-.wa-header-info{display:flex;flex-direction:column;gap:2px}
-.wa-name{font:700 12px/1 ui-sans-serif,sans-serif;color:rgba(219,234,254,.9)}
-.wa-status{font:400 10px/1 ui-sans-serif,sans-serif;color:var(--process-cyan);opacity:.8}
+.wa-header-info{display:flex;flex-direction:column;gap:3px}
+.wa-name{font:700 12px/1 'Rubik',ui-sans-serif,sans-serif;color:rgba(219,234,254,.95)}
+.wa-status{display:inline-flex;align-items:center;gap:5px;font:500 10px/1 'Rubik',ui-sans-serif,sans-serif;color:#34d399;opacity:.92}
+.wa-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.8)}
 .wa-body{
   flex:1;overflow:hidden;
   padding:16px 14px;
@@ -2287,8 +2321,8 @@ footer{
   inset:8% 5%;
   border:1px solid rgba(148,197,255,.14);
   border-radius:18px;
-  background:linear-gradient(180deg,rgba(9,13,22,.97),rgba(5,7,13,.92));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 44px rgba(37,99,235,.1);
+  background:linear-gradient(180deg,rgba(248,245,237,.97),rgba(248,245,237,.92));
+  box-shadow:inset 0 1px 0 rgba(30,49,78,.07),0 0 44px rgba(37,99,235,.1);
   display:flex;
   flex-direction:column;
   overflow:hidden;
@@ -2297,8 +2331,8 @@ footer{
   height:36px;flex-shrink:0;
   display:flex;align-items:center;gap:7px;
   padding:0 14px;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(30,49,78,.08);
+  background:rgba(30,49,78,.03);
 }
 .design-dot{width:7px;height:7px;border-radius:50%;background:rgba(147,197,253,.4)}
 .design-filename{
@@ -2312,10 +2346,10 @@ footer{
 /* Left sidebar — tools */
 .design-sidebar{
   width:44px;flex-shrink:0;
-  border-left:1px solid rgba(255,255,255,.06);
+  border-left:1px solid rgba(30,49,78,.06);
   display:flex;flex-direction:column;align-items:center;
   padding:14px 0;gap:10px;
-  background:rgba(255,255,255,.015);
+  background:rgba(30,49,78,.015);
   opacity:calc(.15 + var(--mock-progress,0) * .85);
   transition:opacity .4s var(--ease);
 }
@@ -2336,12 +2370,12 @@ footer{
   display:flex;align-items:center;justify-content:center;
   padding:14px;
   background:radial-gradient(circle at 50% 40%,rgba(37,99,235,.07),transparent 60%),
-             rgba(5,7,13,.4);
+             rgba(248,245,237,.4);
   position:relative;
 }
 .design-frame{
   width:100%;max-width:220px;
-  background:linear-gradient(145deg,rgba(13,17,23,.92),rgba(22,30,50,.7));
+  background:linear-gradient(145deg,rgba(255,253,248,.92),rgba(22,30,50,.7));
   border:1px solid rgba(148,197,255,.18);
   border-radius:12px;
   padding:14px;
@@ -2363,19 +2397,19 @@ footer{
 .design-style-row{
   display:flex;align-items:center;justify-content:space-between;
   padding-bottom:10px;
-  border-bottom:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(30,49,78,.07);
 }
 .design-swatches{display:flex;gap:5px}
 .design-swatch{
   width:18px;height:18px;border-radius:5px;
-  border:1px solid rgba(255,255,255,.1);
+  border:1px solid rgba(30,49,78,.1);
   transition:transform .2s;
 }
 .design-swatch:hover{transform:scale(1.15)}
 .dsw-1{background:#2563eb;box-shadow:0 0 8px rgba(37,99,235,.5)}
 .dsw-2{background:#0ea5e9}
 .dsw-3{background:#f0f4fa}
-.dsw-4{background:#0d1117;border-color:rgba(255,255,255,.22)}
+.dsw-4{background:#0d1117;border-color:rgba(30,49,78,.22)}
 .design-type-pair{
   display:flex;gap:6px;align-items:baseline;
 }
@@ -2418,21 +2452,21 @@ footer{
   content:'';
   position:absolute;inset:8px 28%;
   border-radius:999px;
-  background:rgba(255,255,255,.7);
+  background:rgba(30,49,78,.7);
 }
 .design-cta-ghost{
   width:60px;height:26px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.18);
+  border:1px solid rgba(30,49,78,.18);
   background:transparent;
   flex-shrink:0;
 }
 /* Right panel — properties */
 .design-props{
   width:54px;flex-shrink:0;
-  border-right:1px solid rgba(255,255,255,.06);
+  border-right:1px solid rgba(30,49,78,.06);
   padding:12px 8px;
   display:flex;flex-direction:column;gap:10px;
-  background:rgba(255,255,255,.015);
+  background:rgba(30,49,78,.015);
   opacity:calc(.15 + var(--mock-progress,0) * .7);
   transition:opacity .4s var(--ease) .1s;
 }
@@ -2481,16 +2515,16 @@ footer{
   position:absolute;inset:6% 3%;
   border-radius:18px;overflow:hidden;
   border:1px solid rgba(148,197,255,.16);
-  background:linear-gradient(180deg,rgba(9,13,22,.96),rgba(5,7,13,.92));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 44px rgba(37,99,235,.12);
+  background:linear-gradient(180deg,rgba(248,245,237,.96),rgba(248,245,237,.92));
+  box-shadow:inset 0 1px 0 rgba(30,49,78,.07),0 0 44px rgba(37,99,235,.12);
   display:flex;flex-direction:column;
 }
 .browser-chrome{
   height:40px;flex-shrink:0;
   display:flex;align-items:center;gap:10px;
   padding:0 14px;
-  background:rgba(255,255,255,.04);
-  border-bottom:1px solid rgba(255,255,255,.07);
+  background:rgba(30,49,78,.04);
+  border-bottom:1px solid rgba(30,49,78,.07);
 }
 .browser-dots{display:flex;gap:5px}
 .browser-dot{width:8px;height:8px;border-radius:50%}
@@ -2500,8 +2534,8 @@ footer{
 .browser-urlbar{
   flex:1;
   display:flex;align-items:center;gap:5px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.09);
+  background:rgba(30,49,78,.055);
+  border:1px solid rgba(30,49,78,.09);
   border-radius:6px;
   padding:4px 10px;
   font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -2515,13 +2549,13 @@ footer{
   animation:caret-blink .7s steps(2,end) infinite;
 }
 .browser-cursor.hidden{display:none}
-.browser-viewport{flex:1;overflow:hidden;position:relative;background:rgba(5,7,13,.6)}
+.browser-viewport{flex:1;overflow:hidden;position:relative;background:rgba(248,245,237,.6)}
 
 /* DEPLOY OVERLAY — shown before site appears */
 .browser-deploy-overlay{
   position:absolute;inset:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  background:rgba(5,7,13,.85);
+  background:rgba(248,245,237,.85);
   z-index:5;
   opacity:calc(1 - var(--score-progress,0) * 2.5);
   pointer-events:none;
@@ -2538,7 +2572,7 @@ footer{
 }
 .deploy-progress-track{
   width:80%;max-width:160px;
-  height:3px;background:rgba(255,255,255,.08);
+  height:3px;background:rgba(30,49,78,.08);
   border-radius:999px;overflow:hidden;
 }
 .deploy-progress-fill{
@@ -2575,7 +2609,7 @@ footer{
   box-shadow:0 0 12px rgba(37,99,235,.5);
 }
 .bsite-nav-links{display:flex;gap:8px}
-.bsite-nav-links span{width:22px;height:5px;border-radius:999px;background:rgba(255,255,255,.15)}
+.bsite-nav-links span{width:22px;height:5px;border-radius:999px;background:rgba(30,49,78,.15)}
 .bsite-hero{padding:0 4px}
 .bsite-h1-lines{margin-bottom:8px;display:flex;flex-direction:column;gap:6px}
 .bsite-h1-line{
@@ -2600,8 +2634,8 @@ footer{
 }
 .bsite-metric{
   flex:1;height:28px;border-radius:8px;
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.07);
+  background:rgba(30,49,78,.04);
+  border:1px solid rgba(30,49,78,.07);
   display:flex;align-items:center;justify-content:center;
   font:700 8px/1 ui-monospace,monospace;
   color:rgba(52,211,153,.8);
@@ -2653,18 +2687,12 @@ footer{
 /* Desktop Hover Effect for Services Section */
 @media (min-width: 1024px) {
   #services .srv-card {
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
     will-change: transform;
   }
   #services .srv-card:hover {
     z-index: 10 !important;
-    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.5), 0 0 40px rgba(60, 140, 255, 0.25) !important;
-  }
-  #services .srv-card:nth-child(odd):hover {
-    transform: scale(1.1) rotate(5deg) !important;
-  }
-  #services .srv-card:nth-child(even):hover {
-    transform: scale(1.1) rotate(-5deg) !important;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 36px rgba(60, 140, 255, 0.16) !important;
   }
 }
 
@@ -2704,11 +2732,10 @@ html.lenis, html.lenis body {
   backface-visibility: hidden;
 }
 </style>
+<link rel="stylesheet" href="light-theme.css"/>
 </head>
 <body>
 
-
-<div id="cursor-glow"></div>
 
 <!-- WhatsApp -->
 <a href="https://wa.me/972584846272" target="_blank" rel="noopener" class="wa" id="waBtn" aria-label="WhatsApp">
@@ -2723,13 +2750,13 @@ html.lenis, html.lenis body {
   <a href="#compare" onclick="closeMenu()">מחיר</a>
   <a href="#portfolio" onclick="closeMenu()">עבודות</a>
   <a href="#contact" onclick="closeMenu()">צור קשר</a>
-  <a href="#contact" onclick="closeMenu()" style="background:var(--blue);color:#fff;margin-top:8px;border-radius:999px">דבר איתנו</a>
+  <a href="#contact" onclick="closeMenu()" style="background:var(--blue);color:#fff;margin-top:8px;border-radius:999px">דברו איתנו</a>
 </div>
 
 <!-- NAV -->
 <nav id="nav" role="navigation" aria-label="ניווט ראשי">
   <a href="#hero" class="nav-logo" aria-label="AK STUDIO בית">
-    <img src="LOGO_SRC_PLACEHOLDER" alt="AK STUDIO - בניית אתרים ודפי נחיתה לעסקים"/>
+    <img class="nav-brand-image" src="assets/ak-logo.png" alt="AK STUDIO"/>
   </a>
   <ul class="nav-links">
     <li><a href="#landing">דף נחיתה</a></li>
@@ -2738,7 +2765,7 @@ html.lenis, html.lenis body {
     <li><a href="#portfolio">עבודות</a></li>
     <li><a href="#contact">צור קשר</a></li>
   </ul>
-  <a href="#contact" class="nav-cta">דבר/י איתנו</a>
+  <a href="#contact" class="nav-cta">דברו איתנו</a>
   <div class="hamburger" id="hamburger" role="button" aria-label="פתח תפריט" tabindex="0">
     <span></span><span></span><span></span>
   </div>
@@ -2746,29 +2773,20 @@ html.lenis, html.lenis body {
 
 <!-- ══════ HERO ══════ -->
 <section id="hero" aria-label="Hero">
-  <div class="hero-video-wrap">
-    <div class="ambient ambient-1"></div>
-    <div class="ambient ambient-2"></div>
-    <video autoplay loop muted playsinline preload="auto">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4"/>
-    </video>
-  </div>
-  <div class="hero-overlay"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow" id="he1">
-      <span class="hero-eyebrow-inner">סטודיו דיגיטלי לדפי נחיתה שמוכרים</span>
-    </div>
+    <div class="hero-mark" aria-hidden="true"><span></span>+</div>
+    <div class="hero-kicker">AK STUDIO · סטודיו לעיצוב ופיתוח</div>
     <h1 class="hero-h1" id="he2">
-      <span class="line1 gsap-reveal-text">לקחת את העסק שלכם</span>
-      <span class="shiny gsap-reveal-text">צעד אחד קדימה.</span>
+      <span class="line1">דפי נחיתה ואתרים</span>
+      <span class="shiny">שמשאירים <span class="hero-underline">חותם<svg aria-hidden="true" focusable="false" viewBox="0 0 160 14" preserveAspectRatio="none"><path pathLength="1" d="M156 7 C116 2 61 2 4 9"/></svg></span>.</span>
     </h1>
-    <p class="hero-sub" id="he3">בניית דפי נחיתה מעוצבים, נקיים וממוקדי המרה שמביאים תוצאות.</p>
+    <p class="hero-sub" id="he3">עיצוב ופיתוח בהתאמה לעסק שלכם, עם מחשבה על כל פרט ועל הדרך שבה הלקוחות שלכם מגיעים אליכם.</p>
     <div class="hero-btns" id="he4">
       <a href="#contact" class="btn-hero-primary">
-        בוא נשדרג לך את העסק
+        בואו נתחיל פרויקט
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </a>
-      <a href="#compare" class="btn-hero-ghost">מה המחיר?</a>
+      <a href="#portfolio" class="btn-hero-ghost">לצפייה בעבודות</a>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">
@@ -2778,79 +2796,21 @@ html.lenis, html.lenis body {
 
 <!-- ══════ LANDING FOCUS ══════ -->
 <section id="landing">
-  <div class="sec-inner">
-    <div class="split">
-      <div class="land-text rv" style="transition-delay:.12s; order: 2;">
-        <span class="kicker">ממוקד. ברור. מוכר.</span>
-        <h2>אז מה זה בכלל דף נחיתה, ולמה העסק שלכם חייב אחד?</h2>
-        <p>דף נחיתה הוא עמוד אינטרנט בודד שנבנה סביב מטרה אחת בלבד: להפוך מבקר מתעניין לליד, לפנייה או ללקוח. בשונה מאתר מלא, הוא מסיר הסחות דעת ומוביל את המשתמש בדיוק אל הפעולה שאתם רוצים שהוא יבצע.</p>
-        <p>זה הכלי שמחבר בין פרסום, אמון ומכירה. במקום לשלוח לקוחות לעמוד עמוס, אתם נותנים להם מסלול קצר, אלגנטי ומשכנע שמסביר מי אתם, למה לבחור בכם, ומה הצעד הבא.</p>
+  <div class="sec-inner landing-editorial">
+    <div class="landing-intro">
+      <div class="land-text">
+        <h2>למה העסק שלכם צריך דף נחיתה?</h2>
+        <p>דף נחיתה הוא אתר אינטרנט שנבנה סביב מטרה אחת. הוא מחבר בין הפרסום שלכם לבין הפנייה של הלקוח, ומציג בצורה ברורה מי אתם, מה אתם מציעים ומה הצעד הבא. <strong class="landing-emphasis">המיקוד הוא המפתח לתוצאות</strong> — כל כותרת, אזור וכפתור מכוונים לצעד אחד ברור, להשאיר פרטים, להתקשר או לקנות.</p>
       </div>
-      <div class="gc land-card rv" id="focusCard" style="order: 1;">
-        <div class="target-anim-wrap" id="targetAnimWrap" aria-hidden="true">
-          <!--
-            Unified SVG canvas 160×160. Target center at (80,80).
-            Arrow is HORIZONTAL: tail starts at (-10, 80), tip at (80, 80).
-            The entire arrow-group is translated -200px on X at rest,
-            then animates to translateX(0) — flying in from the left.
-          -->
-          <svg class="target-unified-svg" id="targetUnifiedSvg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <filter id="tgGlow" x="-60%" y="-60%" width="220%" height="220%">
-                <feGaussianBlur stdDeviation="2.8" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <filter id="arGlow" x="-100%" y="-200%" width="300%" height="500%">
-                <feGaussianBlur stdDeviation="3.5" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <!-- Shaft gradient: transparent tail → bright neon tip (left→right) -->
-              <linearGradient id="shaftG" x1="-10" y1="0" x2="80" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%"   stop-color="#2563eb" stop-opacity="0"/>
-                <stop offset="50%"  stop-color="#2563eb" stop-opacity="0.7"/>
-                <stop offset="100%" stop-color="#93c5fd" stop-opacity="1"/>
-              </linearGradient>
-            </defs>
-
-            <!-- ── TARGET RINGS (centered at 80,80) ── -->
-            <g class="target-rings" filter="url(#tgGlow)">
-              <circle cx="80" cy="80" r="58" stroke="#2563eb" stroke-width="1.1" stroke-opacity="0.38"/>
-              <circle cx="80" cy="80" r="42" stroke="#2563eb" stroke-width="1.2" stroke-opacity="0.58"/>
-              <circle cx="80" cy="80" r="26" stroke="#3c8cff" stroke-width="1.4" stroke-opacity="0.8"/>
-            </g>
-            <!-- crosshairs — four short ticks -->
-            <line x1="80" y1="16" x2="80" y2="30" stroke="#2563eb" stroke-width="1.1" stroke-opacity="0.3" stroke-linecap="round"/>
-            <line x1="80" y1="130" x2="80" y2="144" stroke="#2563eb" stroke-width="1.1" stroke-opacity="0.3" stroke-linecap="round"/>
-            <line x1="16" y1="80" x2="30" y2="80" stroke="#2563eb" stroke-width="1.1" stroke-opacity="0.3" stroke-linecap="round"/>
-            <line x1="130" y1="80" x2="144" y2="80" stroke="#2563eb" stroke-width="1.1" stroke-opacity="0.3" stroke-linecap="round"/>
-            <!-- bull's-eye -->
-            <circle cx="80" cy="80" r="5" fill="#3c8cff" fill-opacity="0.92" class="bullseye-dot" filter="url(#tgGlow)"/>
-
-            <!-- ── IMPACT RIPPLE RINGS (animated on impact) ── -->
-            <circle cx="80" cy="80" r="5" class="impact-ring"   fill="none" stroke="#2563eb" stroke-width="2"   stroke-opacity="0"/>
-            <circle cx="80" cy="80" r="5" class="impact-ring-2" fill="none" stroke="#3c8cff" stroke-width="1.5" stroke-opacity="0"/>
-
-            <!-- ── ARROW GROUP: horizontal, tip at (80,80) ──
-                 Shaft from (-10, 80) to (80, 80).
-                 Arrowhead: tip at (80,80), pointing right.
-                 At rest, entire group is off-screen left via CSS translateX(-200px).
-            -->
-            <g class="arrow-group" id="arrowGroup" filter="url(#arGlow)">
-              <!-- shaft -->
-              <line x1="-10" y1="80" x2="78" y2="80"
-                    stroke="url(#shaftG)" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- arrowhead — equilateral-ish triangle, tip at 80,80, pointing right -->
-              <polygon points="80,80 67,74 67,86" fill="#93c5fd" fill-opacity="0.97"/>
-              <polygon points="80,80 67,74 67,86" fill="#2563eb" fill-opacity="0.45"/>
-            </g>
-
-            <!-- ── IMPACT FLASH burst ── -->
-            <circle cx="80" cy="80" r="0" class="impact-flash-circle"/>
-          </svg>
-        </div>
-        <h3>מיקוד מקסימלי = תוצאות מקסימליות</h3>
-        <p>אנחנו לא מפזרים את תשומת הלב של הלקוח. כל כותרת, כל אזור וכל כפתור בדף מכוונים אותו לצעד אחד ברור: להשאיר פרטים, להתקשר או לקנות.</p>
-      </div>
+      <svg class="landing-line-art" viewBox="0 0 300 190" fill="none" aria-hidden="true">
+        <rect x="24" y="20" width="245" height="145" rx="10" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M24 43H269" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="39" cy="32" r="2.5" fill="currentColor"/><circle cx="49" cy="32" r="2.5" fill="currentColor"/><circle cx="59" cy="32" r="2.5" fill="currentColor"/>
+        <path d="M139 68h104M162 79h81M178 90h65" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <rect x="184" y="109" width="59" height="20" rx="10" fill="currentColor"/>
+        <path d="M198 119h31" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/>
+        <path d="m169 146 9-23 6 10 11 3-26 10Z" fill="#fffefa" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
     </div>
   </div>
 </section>
@@ -2861,8 +2821,7 @@ html.lenis, html.lenis body {
 <section id="services">
   <div class="sec-inner">
     <div class="sec-header rv">
-      <div class="tag">מה מקבלים</div>
-      <h2>את כל מה שצריך כדי לצאת לאוויר בצורה נקייה, מקצועית ומשכנעת.</h2>
+      <h2>כל מה שצריך כדי לצאת לאוויר.</h2>
     </div>
     <div class="grid4">
       
@@ -2905,12 +2864,26 @@ html.lenis, html.lenis body {
   <div class="sec-inner">
     <div class="gc about-card rv">
       <div class="about-logo">
-         <img src="LOGO_SRC_PLACEHOLDER" alt="AK STUDIO - אודות הסטודיו" loading="lazy"/>
+         <img src="logo.webp" alt="AK STUDIO - אודות הסטודיו" loading="lazy"/>
       </div>
       <div class="about-text">
-        
-        <h2>נעים להכיר — AK STUDIO</h2>
-        <p>AK STUDIO בונה אתרים ודפי נחיתה לעסקים שרוצים להיראות רציניים מהרגע הראשון. העבודה שלנו משלבת עיצוב מוקפד, חשיבה שיווקית וביצועים טכניים נקיים, כדי ליצור חוויה שמרגישה יוקרתית, עובדת מהר ומקצועית.</p>
+        <h2>קצת עליי</h2>
+        <p>ב־AK STUDIO אני מעצב ובונה דפי נחיתה ואתרים לעסקים. אני מתחיל בהיכרות עם העסק והמטרות שלו, ובונה סביבם עמוד ברור ונוח לשימוש.</p>
+        <p>לאורך הפרויקט אתם בקשר ישיר איתי. אני מטפל בעיצוב, בתוכן ובפיתוח, ומלווה אתכם עד שהאתר עולה לאוויר.</p>
+        <div class="about-pills">
+          <span class="about-pill">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            עבודה ישירה מולי בוואטסאפ
+          </span>
+          <span class="about-pill">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            אספקה תוך ימים בודדים
+          </span>
+          <span class="about-pill">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            ללא דמי תחזוקה חודשיים
+          </span>
+        </div>
       </div>
     </div>
     
@@ -2923,14 +2896,18 @@ html.lenis, html.lenis body {
 <section id="compare">
   <div class="sec-inner">
     <div class="sec-header rv">
-      <div class="tag">השוואה פשוטה</div>
       <h2>פרימיום לא חייב להיות מסובך או יקר.</h2>
     </div>
     <div class="cmp-grid">
       <div class="gc cmp-card dim rv">
+        <div class="cmp-category">השוואה</div>
         <h3 class="cmp-title">סטודיואים אחרים</h3>
+        <div class="cmp-price-panel cmp-rival-price-panel">
+          <div class="cmp-price-note">טווח מחיר מקובל</div>
+          <div class="cmp-rival-price" dir="ltr">₪1,400–₪2,500</div>
+          <div class="cmp-psub">לפיתוח דף נחיתה</div>
+        </div>
         <ul class="cmp-list">
-          <li><svg class="ico-x" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="font-size:1.32em;font-weight:700">₪1,400 – ₪2,500 לפיתוח</span></li>
           <li><svg class="ico-x" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>תחזוקה יקרה ומתמשכת</li>
           <li><svg class="ico-x" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>זמני אספקה ארוכים</li>
           <li><svg class="ico-x" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>תוספות תשלום על מיתוג ועיצוב</li>
@@ -2940,12 +2917,14 @@ html.lenis, html.lenis body {
       <div class="gc cmp-card cmp-feat rv" style="transition-delay:.1s">
         <div class="cmp-badge">AK STUDIO</div>
         <h3 class="cmp-title">פתרון חד, יוקרתי ויעיל</h3>
-        <div class="cmp-original-price">
-          <span class="cmp-original-label">מחיר רגיל</span>
-          <span>₪</span><span>699</span>
+        <div class="cmp-price-panel">
+          <div class="cmp-original-price">
+            <span class="cmp-original-label">מחיר רגיל</span>
+            <span>₪</span><span>699</span>
+          </div>
+          <div class="cmp-price"><span class="cmp-currency">₪</span><span class="cmp-price-value" id="cmpPriceValue" data-target="449">449</span></div>
+          <div class="cmp-psub">תשלום חד פעמי</div>
         </div>
-        <div class="cmp-price"><span class="cmp-currency">₪</span><span class="cmp-price-value" id="cmpPriceValue" data-target="449">449</span></div>
-        <div class="cmp-psub">תשלום חד פעמי</div>
         <ul class="cmp-list">
           <li><svg class="ico-check" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>עלות דומיין בלבד: ₪40–₪90 לשנה</li>
           <li><svg class="ico-check" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>ללא דמי תחזוקה</li>
@@ -2983,9 +2962,9 @@ html.lenis, html.lenis body {
 
 <!-- ══════ PORTFOLIO ══════ -->
 <section id="portfolio">
+  <span class="section-plus" aria-hidden="true">+</span>
   <div class="sec-inner">
     <div class="sec-header rv">
-      <div class="tag">תיק עבודות</div>
       <h2>עבודות שמדברות בעד עצמן.</h2>
     </div>
     
@@ -3008,6 +2987,7 @@ html.lenis, html.lenis body {
         <!-- Content Column -->
         <div class="new-portfolio-content">
           <h3 class="new-portfolio-title">רוני מאמן כושר</h3>
+          <span class="new-portfolio-sub">דף נחיתה · אימון כושר אישי</span>
           <a href="https://ronifitness.vercel.app/" target="_blank" rel="noopener" class="new-portfolio-cta">
             <span>לצפייה באתר</span>
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -3030,6 +3010,7 @@ html.lenis, html.lenis body {
         <!-- Content Column -->
         <div class="new-portfolio-content">
           <h3 class="new-portfolio-title">איטלקיאנה</h3>
+          <span class="new-portfolio-sub">אתר תדמית · מסעדה איטלקית</span>
           <a href="https://italkiana.vercel.app/" target="_blank" rel="noopener" class="new-portfolio-cta">
             <span>לצפייה באתר</span>
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -3051,7 +3032,7 @@ html.lenis, html.lenis body {
         <!-- Content Column -->
         <div class="new-portfolio-content">
           <h3 class="new-portfolio-title">אלון דוגיסיטר</h3>
-          
+          <span class="new-portfolio-sub">דף נחיתה · שירותי דוגיסיטר</span>
           <a href="https://alondogisiter.vercel.app/" target="_blank" rel="noopener" class="new-portfolio-cta">
             <span>לצפייה באתר</span>
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -3065,9 +3046,9 @@ html.lenis, html.lenis body {
 
 <div class="divider"></div>
 <section id="process" data-active="1">
+  <span class="section-plus" aria-hidden="true">+</span>
   <div class="sec-inner">
     <div class="sec-header rv">
-      <div class="tag">איך עובדים</div>
       <h2>תהליך פשוט, ברור ומהיר — מהרגע הראשון ועד הפרסום.</h2>
     </div>
     <div class="process-scroll-grid rv" id="procTrack">
@@ -3086,7 +3067,7 @@ html.lenis, html.lenis body {
                   <div class="wa-avatar">AK</div>
                   <div class="wa-header-info">
                     <span class="wa-name">AK STUDIO</span>
-                    <span class="wa-status">מקליד\ה...</span>
+                    <span class="wa-status">מחובר · זמין בוואטסאפ</span>
                   </div>
                 </div>
                 <div class="wa-body">
@@ -3153,7 +3134,7 @@ html.lenis, html.lenis body {
                     <svg width="14" height="19" viewBox="0 0 14 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M0 0V18.5L5.2 13.5L5.5 13.5L12.5 17.5L0 0Z" fill="#3c8cff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
                     </svg>
-                    <span class="cursor-label">Design</span>
+                    <span class="cursor-label">AK Studio</span>
                   </div>
                 </div>
               </div>
@@ -3233,29 +3214,25 @@ html.lenis, html.lenis body {
         </div>
         <article class="proc-step is-active" data-step="0">
           <div class="proc-num-wrap"><span class="proc-num">01 / 04</span></div>
-          <span class="process-step-kicker">Brand meeting</span>
           <h3 class="proc-label">שיחת מותג</h3>
-          <p class="proc-desc">מבינים את הסטייל, הקהל והמטרה של החברה שלכם — כדי שהדף ידבר בשפה שלכם.</p>
+          <p class="proc-desc">מבינים את הסטייל, הקהל והמטרה של העסק שלכם — כדי שהדף ידבר בשפה שלכם וידבר ישירות ללקוחות.</p>
         </article>
         <article class="proc-step" data-step="1">
           <div class="proc-num-wrap"><span class="proc-num">02 / 04</span></div>
-          <span class="process-step-kicker">Creative UI/UX Design</span>
           <h3 class="proc-label">מעצבים מראה ייחודי</h3>
-          <p class="proc-desc">הופכים את האסטרטגיה לעיצוב פרימיום נקי, מודרני ובלעדי עבורכם ויוצרים לוגו במידת הצורך,</p>
+          <p class="proc-desc">הופכים את האסטרטגיה לעיצוב נקי, מודרני ובלעדי עבורכם — ויוצרים גם לוגו ומיתוג במידת הצורך.</p>
         </article>
         <article class="proc-step" data-step="2">
           <div class="proc-num-wrap"><span class="proc-num">03 / 04</span></div>
-          <span class="process-step-kicker">Development & Code</span>
           <h3 class="proc-label">הופכים את הרעיון לאתר מהיר וחד</h3>
-          <p class="proc-desc">לוקחים את העיצוב המאושר ומפתחים אותו בצורה נקייה ויציבה. אנחנו דואגים לחוויית גלישה סופר-מהירה, חלקה ומותאמת באופן מושלם לכל סוגי המסכים.</p>
+          <p class="proc-desc">לוקחים את העיצוב המאושר ומפתחים אותו בקוד נקי ויציב, עם חוויית גלישה מהירה והתאמה מושלמת לכל גודל מסך.</p>
         </article>
         <article class="proc-step" data-step="3">
           <div class="proc-num-wrap"><span class="proc-num">04 / 04</span></div>
-          <span class="process-step-kicker">Launch & Optimization</span>
           <h3 class="proc-label">עלייה לאוויר</h3>
-          <p class="proc-desc">שינויים ותיקונים אחרונים ואז עולים לאוויר — האתר שלכם חי ומוכן לפעולה.</p>
+          <p class="proc-desc">תיקונים וליטושים אחרונים, חיבור לדומיין ועלייה לאוויר — האתר שלכם חי ומוכן להביא פניות.</p>
           <a href="#contact" class="proc-launch-btn">
-            רוצה לעלות לאוויר? דבר איתנו
+            רוצים לעלות לאוויר? דברו איתי
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           </a>
         </article>
@@ -3269,38 +3246,33 @@ html.lenis, html.lenis body {
 <section id="faq">
   <div class="sec-inner">
     <div class="sec-header rv">
-      <div class="tag">שאלות נפוצות</div>
-      <h2>ברור, קצר, בלי אותיות קטנות.</h2>
+      <h2>שאלות ותשובות.</h2>
     </div>
     <div class="faq-wrap">
       <div class="faq-item rv">
-        <button class="faq-btn open" onclick="faq(this)"><span>למה לבחור דווקא ב AK STUDIO?</span><div class="faq-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
-        <div class="faq-ans open"><p>כי אנחנו לא מוכרים אתר — אנחנו מוכרים תוצאה. דף שעובד, מהיר, יוקרתי, ובתוך ימים.</p></div>
+        <button type="button" class="faq-btn open" id="faq-button-1" aria-expanded="true" aria-controls="faq-answer-1"><span>למה לבחור דווקא ב־AK STUDIO?</span><span class="faq-icon" aria-hidden="true"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-ans open" id="faq-answer-1" role="region" aria-labelledby="faq-button-1" aria-hidden="false"><div class="faq-answer-content"><p>אתם עובדים ישירות מולי לאורך הפרויקט. אני משלב עיצוב ופיתוח ומתאים את הדף לעסק ולמטרות שלכם.</p></div></div>
       </div>
       <div class="faq-item rv">
-        <button class="faq-btn" onclick="faq(this)"><span>תוך כמה זמן האתר מוכן?</span><div class="faq-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
-        <div class="faq-ans"><p>ברוב המקרים האתר מוכן בתוך כמה ימים, בהתאם למורכבות ולמהירות קבלת החומרים.</p></div>
-      </div>
-      <div class="faq-item rv" style="transition-delay:.06s">
-        <button class="faq-btn" onclick="faq(this)"><span>מה אם אין לי לוגו או טקסטים?</span><div class="faq-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
-        <div class="faq-ans"><p>אין בעיה. אפשר לעזור בגיבוש טקסטים, מבנה עמוד ומיתוג בסיסי לפי הצורך.</p></div>
-      </div>
-      <div class="faq-item rv" style="transition-delay:.12s">
-        <button class="faq-btn" onclick="faq(this)"><span>מה כולל המחיר של הדומיין?</span><div class="faq-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
-        <div class="faq-ans"><p>הדומיין הוא הכתובת של האתר שלכם. העלות משתנה לפי הסיומת והספק, ובדרך כלל נעה בין ₪40 ל־₪90 לשנה.</p></div>
-      </div>
-      <div class="faq-item rv" style="transition-delay:.18s">
-        <button class="faq-btn" onclick="faq(this)"><span>האתר יעבוד טוב גם בטלפון?</span><div class="faq-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
-        <div class="faq-ans"><p>כן. כל אתר נבנה רספונסיבי ומותאם למובייל, טאבלט ודסקטופ.</p></div>
+        <button type="button" class="faq-btn" id="faq-button-2" aria-expanded="false" aria-controls="faq-answer-2"><span>תוך כמה זמן האתר מוכן?</span><span class="faq-icon" aria-hidden="true"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-ans" id="faq-answer-2" role="region" aria-labelledby="faq-button-2" aria-hidden="true"><div class="faq-answer-content"><p>ברוב המקרים האתר מוכן בתוך כמה ימים, בהתאם למורכבות ולמהירות קבלת החומרים.</p></div></div>
       </div>
       <div class="faq-item rv">
-        <button class="faq-btn" onclick="faq(this)">
-        <span>האם יש תשלום חודשי קבוע ל-AK STUDIO לאחר בניית האתר?</span>
-      <div class="faq-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
-  <div class="faq-ans">
-    <p>בשום אופן לא. התשלום ל-AK STUDIO הוא חד-פעמי בלבד עבור העיצוב והקמת האתר. אין לנו שום דמי מנוי, ריטיינר או תשלום חודשי מתמשך. העלות היחידה שלכם בהמשך היא עלות הדומיין והאחסון (בין ₪40 ל-₪90 בשנה בלבד) שמשולמת ישירות לחברת האחסון, ללא תיווך או עמלות נוספות מצדנו.</p>
-  </div>
-</div>
+        <button type="button" class="faq-btn" id="faq-button-3" aria-expanded="false" aria-controls="faq-answer-3"><span>מה אם אין לי לוגו או טקסטים?</span><span class="faq-icon" aria-hidden="true"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-ans" id="faq-answer-3" role="region" aria-labelledby="faq-button-3" aria-hidden="true"><div class="faq-answer-content"><p>אין בעיה. אפשר לעזור בגיבוש טקסטים, מבנה עמוד ומיתוג בסיסי לפי הצורך.</p></div></div>
+      </div>
+      <div class="faq-item rv">
+        <button type="button" class="faq-btn" id="faq-button-4" aria-expanded="false" aria-controls="faq-answer-4"><span>מה כולל המחיר של הדומיין?</span><span class="faq-icon" aria-hidden="true"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-ans" id="faq-answer-4" role="region" aria-labelledby="faq-button-4" aria-hidden="true"><div class="faq-answer-content"><p>הדומיין הוא הכתובת של האתר שלכם. העלות משתנה לפי הסיומת והספק, ובדרך כלל נעה בין ₪40 ל־₪90 לשנה.</p></div></div>
+      </div>
+      <div class="faq-item rv">
+        <button type="button" class="faq-btn" id="faq-button-5" aria-expanded="false" aria-controls="faq-answer-5"><span>האתר יעבוד טוב גם בטלפון?</span><span class="faq-icon" aria-hidden="true"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-ans" id="faq-answer-5" role="region" aria-labelledby="faq-button-5" aria-hidden="true"><div class="faq-answer-content"><p>כן. כל אתר מותאם לטלפון, לטאבלט ולמחשב.</p></div></div>
+      </div>
+      <div class="faq-item rv">
+        <button type="button" class="faq-btn" id="faq-button-6" aria-expanded="false" aria-controls="faq-answer-6"><span>האם יש תשלום חודשי קבוע ל־AK STUDIO לאחר בניית האתר?</span><span class="faq-icon" aria-hidden="true"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-ans" id="faq-answer-6" role="region" aria-labelledby="faq-button-6" aria-hidden="true"><div class="faq-answer-content"><p>התשלום ל־AK STUDIO הוא חד־פעמי עבור העיצוב והקמת האתר. בהמשך משלמים ישירות לספק על הדומיין והאחסון, לפי המסלול שנבחר.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -3316,7 +3288,7 @@ html.lenis, html.lenis body {
         <h2>בואו נבנה לכם נוכחות דיגיטלית שמוכרת.</h2>
         <p>שלחו פרטים קצרים, ונחזור אליכם עם כיוון ברור, רגוע ומדויק.</p>
         <a href="https://wa.me/972584846272" target="_blank" rel="noopener" class="btn-cta btn-cta-whatsapp">
-          או דברו איתי בווצאפ
+          או דברו איתי בוואטסאפ
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         </a>
       </div>
@@ -3333,7 +3305,7 @@ html.lenis, html.lenis body {
     <div class="fg fg-split"><label>טלפון</label><input type="tel" name="טלפון" placeholder="050-0000000" required/></div>
     <div class="fg fg-split"><label>אימייל</label><input type="email" name="אימייל" placeholder="you@example.com" required/></div>
   </div>
-  <div class="fg"><label>ספר לנו קצת על העסק שלך</label><textarea name="הודעה" placeholder="במה אתה עוסק? מה הקהל יעד שלך?" required></textarea></div>
+  <div class="fg"><label>ספרו לנו קצת על העסק שלכם</label><textarea name="הודעה" placeholder="במה העסק עוסק ומי קהל היעד?" required></textarea></div>
   <button type="submit" class="btn-submit" id="submitBtn">שליחת פרטים</button>
   <div class="form-ok" id="formOk">✓ תודה! נחזור אליכם בהקדם.</div>
   <p class="form-note">הפרטים יישלחו ישירות למייל של AK STUDIO.</p>
@@ -3346,7 +3318,7 @@ html.lenis, html.lenis body {
 
 <!-- ══════ FOOTER ══════ -->
 <footer>
-  <div class="foot-logo"><img src="LOGO_SRC_PLACEHOLDER" alt="AK STUDIO - דף נחיתה ואתרים" loading="lazy"/></div>
+  <div class="foot-logo"><img src="logo.webp" alt="AK STUDIO - דף נחיתה ואתרים" loading="lazy"/></div>
   <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <a href="https://wa.me/972584846272" target="_blank" rel="noopener" class="foot-up" aria-label="WhatsApp" style="display:flex;align-items:center;gap:6px">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -3446,32 +3418,6 @@ document.querySelectorAll('.gsap-reveal-text').forEach(element => {
     wrapper.appendChild(inner);
     element.appendChild(wrapper);
   });
-});
-
-// HERO STAGGER
-const heroEls=[
-  {el:document.getElementById('he1'),d:300},
-  {el:document.getElementById('he2'),d:480},
-  {el:document.getElementById('he3'),d:640},
-  {el:document.getElementById('he4'),d:800},
-];
-heroEls.forEach(({el,d})=>{
-  if(!el) return;
-  setTimeout(()=>{
-    el.style.transition='opacity .8s cubic-bezier(0.22,1,0.36,1),transform .8s cubic-bezier(0.22,1,0.36,1)';
-    el.style.opacity='1';
-    el.style.transform='none';
-    if(el.id === 'he2') {
-      // Animate split words
-      gsap.to(el.querySelectorAll('.reveal-word'), {
-        y: '0%',
-        duration: 0.85,
-        stagger: 0.06,
-        ease: 'power4.out',
-        overwrite: 'auto'
-      });
-    }
-  },d);
 });
 
 // SCROLL REVEAL
@@ -3617,77 +3563,26 @@ if(processSection){
     if(progress<0.5) processStage._confettiFired=false;
   }
 
-  function buildMobileProcessVisuals(){
-    if(processSection.dataset.mobileVisualsReady) return;
-    const sceneSelectors=['.scene-research','.scene-design','.scene-code','.scene-launch'];
-    processSteps.forEach((step,index)=>{
-      const sourceScene=processSection.querySelector(sceneSelectors[index]);
-      if(!sourceScene) return;
-      const mobileStage=document.createElement('div');
-      mobileStage.className='process-mobile-visual process-stage';
-      mobileStage.setAttribute('aria-hidden','true');
-      mobileStage.style.setProperty('--blueprint-progress','1');
-      mobileStage.style.setProperty('--mock-progress','1');
-      mobileStage.style.setProperty('--step-progress','1');
-      mobileStage.style.setProperty('--score-progress','1');
-
-      const glow=document.createElement('div');
-      glow.className='process-stage-glow';
-      const inner=document.createElement('div');
-      inner.className='process-stage-inner';
-      const sceneClone=sourceScene.cloneNode(true);
-      sceneClone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-      sceneClone.querySelectorAll('.blueprint-node').forEach(node=>node.classList.add('lit'));
-      sceneClone.querySelectorAll('.code-char').forEach(char=>char.classList.add('on'));
-      const clonedScore=sceneClone.querySelector('.score-number');
-      if(clonedScore) clonedScore.textContent='100';
-      inner.appendChild(sceneClone);
-      mobileStage.append(glow,inner);
-      step.appendChild(mobileStage);
-    });
-    processSection.dataset.mobileVisualsReady='true';
-  }
-
   buildCodeCompiler();
-  buildMobileProcessVisuals();
-
-  function updateMobileProcess() {
-    if (!processSteps.length) return;
-    const viewportCenter = window.innerHeight * 0.5;
-    const maxDistance = window.innerHeight * 0.35; // sweet spot distance for decay
-
-    processSteps.forEach((step) => {
-      const rect = step.getBoundingClientRect();
-      const stepCenter = rect.top + rect.height * 0.5;
-      const distance = Math.abs(stepCenter - viewportCenter);
-      
-      // Calculate progress from 1 (at center) to 0 (at or beyond maxDistance)
-      let progress = 1 - (distance / maxDistance);
-      progress = Math.min(Math.max(progress, 0), 1);
-      
-      step.style.setProperty('--step-progress', progress.toFixed(3));
-    });
-
-    const progLine = processSection.querySelector('.timeline-progress');
-    if (progLine) {
-      const firstRect = processSteps[0].getBoundingClientRect();
-      const lastRect = processSteps[processSteps.length - 1].getBoundingClientRect();
-      const firstCenter = firstRect.top + 12;
-      const lastCenter = lastRect.bottom - 12;
-      const totalDistance = lastCenter - firstCenter;
-      const currentProgress = viewportCenter - firstCenter;
-      let pct = currentProgress / (totalDistance > 0 ? totalDistance : 1);
-      pct = Math.min(Math.max(pct, 0), 1);
-      progLine.style.height = `${pct * 100}%`;
-    }
-  }
 
   function updateProcessStage(){
     processTicking=false;
     if(!processStage || !processSteps.length) return;
+    const sectionBounds=processSection.getBoundingClientRect();
+    if(sectionBounds.bottom<0 || sectionBounds.top>window.innerHeight) return;
 
-    if(isProcessMobile()){
-      updateMobileProcess();
+    if(isProcessMobile()) {
+      const copy=processSection.querySelector('.process-copy');
+      const rect=copy.getBoundingClientRect();
+      const progress=clamp((window.innerHeight*.55-rect.top)/Math.max(rect.height,1));
+      copy.style.setProperty('--timeline-progress',progress.toFixed(4));
+      let nearest=0, distance=Infinity;
+      processSteps.forEach((step,index)=>{
+        const box=step.getBoundingClientRect();
+        const d=Math.abs(box.top+box.height/2-window.innerHeight*.55);
+        if(d<distance){distance=d;nearest=index;}
+      });
+      processSteps.forEach((step,index)=>step.classList.toggle('is-active',index===nearest));
       return;
     }
 
@@ -3696,13 +3591,13 @@ if(processSection){
       step.style.removeProperty('--step-progress');
     });
 
-    const viewportCenter=window.innerHeight*.5;
+    const viewportCenter=window.innerHeight*.9;
     let activeIndex=0;
     let closest=Number.POSITIVE_INFINITY;
 
     processSteps.forEach((step,index)=>{
       const rect=step.getBoundingClientRect();
-      const distance=Math.abs((rect.top+rect.height*.5)-viewportCenter);
+      const distance=rect.top<=viewportCenter ? viewportCenter-rect.top : Infinity;
       if(distance<closest){
         closest=distance;
         activeIndex=index;
@@ -3710,7 +3605,9 @@ if(processSection){
     });
 
     const activeRect=processSteps[activeIndex].getBoundingClientRect();
-    const rawStepProgress=(viewportCenter-activeRect.top)/Math.max(activeRect.height,1);
+    const startY=window.innerHeight*.9;
+    const endY=window.innerHeight*.12;
+    const rawStepProgress=(startY-activeRect.top)/Math.max(activeRect.height*0.65,startY-endY);
     const stepProgress=clamp(rawStepProgress);
     const easedStep=easeOut(stepProgress);
     const ringProgress=clamp((activeIndex+stepProgress)/processSteps.length)*100;
@@ -3739,6 +3636,7 @@ if(processSection){
   }
 
   lenis.on('scroll', requestProcessUpdate);
+  window.addEventListener('scroll',()=>{if(isProcessMobile()) requestProcessUpdate();},{passive:true});
   window.addEventListener('resize',requestProcessUpdate);
   window.addEventListener('load',requestProcessUpdate);
   requestProcessUpdate();
@@ -3797,12 +3695,19 @@ if(cmpPriceValue){
 }
 
 // FAQ
-function faq(btn){
-  const ans=btn.nextElementSibling;
-  const open=ans.classList.contains('open');
-  document.querySelectorAll('.faq-ans.open').forEach(a=>{a.classList.remove('open');a.previousElementSibling.classList.remove('open');});
-  if(!open){ans.classList.add('open');btn.classList.add('open');}
-}
+document.querySelectorAll('#faq .faq-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const shouldOpen=btn.getAttribute('aria-expanded')!=='true';
+    document.querySelectorAll('#faq .faq-btn').forEach(question=>{
+      const isOpen=question===btn && shouldOpen;
+      const answer=question.nextElementSibling;
+      question.classList.toggle('open',isOpen);
+      question.setAttribute('aria-expanded',String(isOpen));
+      answer.classList.toggle('open',isOpen);
+      answer.setAttribute('aria-hidden',String(!isOpen));
+    });
+  });
+});
 
 function submitForm(e) {
   e.preventDefault();
@@ -3848,18 +3753,6 @@ function submitForm(e) {
 
 
 
-// CURSOR GLOW (Disabled on touch/mobile devices for performance)
-const cg=document.getElementById('cursor-glow');
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-if (cg && !isTouchDevice) {
-  document.addEventListener('mousemove',e=>{
-    cg.style.left=e.clientX+'px';
-    cg.style.top=e.clientY+'px';
-    cg.style.opacity='1';
-  });
-  document.addEventListener('mouseleave',()=>cg.style.opacity='0');
-}
-
 // CARD GLOW & TILT EFFECTS
 document.querySelectorAll('.gc').forEach(card=>{
   card.addEventListener('mousemove',e=>{
@@ -3874,9 +3767,9 @@ document.querySelectorAll('.gc').forEach(card=>{
     // Tilt (Restricted to .srv-card only for layout hierarchy)
     if(card.classList.contains('srv-card')){
       if(window.innerWidth <= 768) return; // Disable tilt on mobile to avoid conflicts
-      const x=((e.clientX-r.left)/r.width-.5)*10;
-      const y=((e.clientY-r.top)/r.height-.5)*-10;
-      card.style.transform=`translateY(-4px) rotateY(${x}deg) rotateX(${y}deg)`;
+      const x=((e.clientX-r.left)/r.width-.5)*5;
+      const y=((e.clientY-r.top)/r.height-.5)*-5;
+      card.style.transform=`translateY(-5px) scale(1.01) rotateY(${x}deg) rotateX(${y}deg)`;
     }
   });
   
@@ -3917,163 +3810,34 @@ document.querySelectorAll('.gc').forEach(card=>{
   obs.observe(card);
 })();
 
-// ── SERVICES 3D CARD STACK FOR MOBILE ──
-(function() {
-  const servicesSection = document.getElementById('services');
-  if (!servicesSection) return;
-  const cards = Array.from(servicesSection.querySelectorAll('.srv-card'));
-  const N = cards.length;
-  if (N === 0) return;
-
-  const tilts = [-3, 3, -1.5, 1.5];
-
-  // Smoothstep function for organic ease-in-out transition of background cards
-  const smoothstep = x => x * x * (3 - 2 * x);
-
-  function updateCardStack() {
-    if (window.innerWidth > 768) {
-      cards.forEach(card => {
-        card.style.removeProperty('--tx');
-        card.style.removeProperty('--ty');
-        card.style.removeProperty('--tz');
-        card.style.removeProperty('--s');
-        card.style.removeProperty('--r');
-        card.style.removeProperty('--op');
-        card.style.removeProperty('--zi');
-        card.style.removeProperty('--b');
-      });
-      return;
-    }
-
-    const rect = servicesSection.getBoundingClientRect();
-    const totalHeight = rect.height;
-    const viewHeight = window.innerHeight;
-    const scrollRange = totalHeight - viewHeight;
-
-    let p = -rect.top / (scrollRange > 0 ? scrollRange : 1);
-    p = Math.min(Math.max(p, 0), 1);
-
-    const progressMultiplier = N - 1;
-    const linearStepProgress = p * progressMultiplier;
-    const currentStep = Math.floor(linearStepProgress);
-    const stepFraction = linearStepProgress - currentStep;
-    
-    // Eased step progress for smooth, organic background cards shifting
-    const easedStepProgress = currentStep + smoothstep(stepFraction);
-
-    cards.forEach((card, i) => {
-      if (i < currentStep) {
-        // Fully flown away (alternate left/right drift)
-        const driftSide = (i % 2 === 0) ? 1 : -1;
-        card.style.setProperty('--tx', `${driftSide * 120}px`);
-        card.style.setProperty('--ty', '-160%');
-        card.style.setProperty('--tz', '0px');
-        card.style.setProperty('--s', '1');
-        card.style.setProperty('--r', '0deg');
-        card.style.setProperty('--op', '0');
-        card.style.setProperty('--zi', '0');
-        card.style.setProperty('--b', '0px');
-      } else if (i === currentStep && i < N - 1) {
-        // Active card flying away (using cubic ease-in for dramatic acceleration)
-        const t = stepFraction;
-        const easedT = t * t * t; // Starts slow, accelerates dramatically
-        const translateY = easedT * -160;
-        
-        // Alternating horizontal swipe drift
-        const driftSide = (i % 2 === 0) ? 1 : -1;
-        const translateX = easedT * driftSide * 100;
-        
-        // Accelerating fade-out
-        const opacity = Math.max(0, 1 - Math.pow(t, 2.5));
-        
-        const initialTilt = tilts[i % tilts.length];
-        const exitRotation = initialTilt * 4; // Outward rotation
-        const rotate = (1 - easedT) * initialTilt + easedT * exitRotation;
-
-        card.style.setProperty('--tx', `${translateX.toFixed(1)}px`);
-        card.style.setProperty('--ty', `${translateY}%`);
-        card.style.setProperty('--tz', '0px');
-        card.style.setProperty('--s', '1');
-        card.style.setProperty('--r', `${rotate.toFixed(2)}deg`);
-        card.style.setProperty('--op', opacity.toFixed(3));
-        card.style.setProperty('--zi', String(10 + i));
-        card.style.setProperty('--b', '0px');
-      } else {
-        // In the stack (including the active last card)
-        const relativeIndex = i - easedStepProgress;
-        
-        // Non-linear exponential scale mapping (organic depth)
-        const scale = Math.pow(0.96, relativeIndex);
-        
-        // Non-linear vertical Y offset
-        const translateY = Math.pow(relativeIndex, 1.1) * 13;
-        
-        // Soft opacity layering
-        const opacity = 1 - relativeIndex * 0.12;
-        
-        // Dynamic camera lens focus-pull blur (slower, softer transition with max ~2.4px intensity)
-        const blurVal = Math.pow(relativeIndex, 0.8) * 1.0;
-        
-        const initialTilt = tilts[i % tilts.length];
-        const zIndex = N - i;
-        const translateZ = -relativeIndex * 35; // 3D depth offset
-
-        card.style.setProperty('--tx', '0px');
-        card.style.setProperty('--ty', `${translateY}px`);
-        card.style.setProperty('--tz', `${translateZ}px`);
-        card.style.setProperty('--s', scale.toFixed(3));
-        card.style.setProperty('--r', `${initialTilt}deg`);
-        card.style.setProperty('--op', opacity.toFixed(3));
-        card.style.setProperty('--zi', String(zIndex));
-        card.style.setProperty('--b', `${blurVal.toFixed(1)}px`);
-      }
-    });
-  }
-
-  let ticking = false;
-  lenis.on('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateCardStack();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-
-  window.addEventListener('resize', updateCardStack);
-  window.addEventListener('load', updateCardStack);
-  updateCardStack();
-})();
-
 /* ==========================================================================
    MAGNETIC HOVER HOOKS FOR CTA BUTTONS (Awwwards Style)
    ========================================================================== */
-document.querySelectorAll('.btn-cta, .btn-hero-primary, .btn-hero-ghost').forEach(btn => {
-  btn.addEventListener('mousemove', (e) => {
-    const bounds = btn.getBoundingClientRect();
-    const x = e.clientX - bounds.left - bounds.width / 2;
-    const y = e.clientY - bounds.top - bounds.height / 2;
-    
-    // Shift CTA button slightly towards mouse cursor (Magnetic Effect)
-    gsap.to(btn, {
-      x: x * 0.35,
-      y: y * 0.35,
-      duration: 0.3,
-      ease: "power2.out"
-    });
-  });
+if (window.matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.btn-cta, .btn-hero-primary, .btn-hero-ghost').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const bounds = btn.getBoundingClientRect();
+      const x = e.clientX - bounds.left - bounds.width / 2;
+      const y = e.clientY - bounds.top - bounds.height / 2;
 
-  btn.addEventListener('mouseleave', () => {
-    // Elastic reset to original position
-    gsap.to(btn, {
-      x: 0,
-      y: 0,
-      duration: 0.5,
-      ease: "elastic.out(1, 0.3)"
+      gsap.to(btn, {
+        x: x * 0.2,
+        y: y * 0.2,
+        duration: 0.28,
+        ease: "power2.out"
+      });
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, {
+        x: 0,
+        y: 0,
+        duration: 0.38,
+        ease: "power3.out"
+      });
     });
   });
-});
+}
 </script>
 </body>
 </html>
