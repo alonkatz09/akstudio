@@ -3132,3 +3132,44 @@ html.process-phone-mode #process .process-phone-progress-count {
     #landing { padding: 64px 14px 22px; }
     #landing .land-text h2 { font-size: 1.62rem; }
 }
+
+/* Compact the pinned mobile composition so the complete story fits the screen. */
+@media (max-width: 600px) {
+    #landing {
+        min-height: 100svh;
+        padding: 72px 14px 20px;
+    }
+
+    #landing .landing-intro { gap: 7px; }
+    #landing .land-text h2 {
+        max-width: 20ch;
+        margin-bottom: 4px;
+        font-size: clamp(1.52rem, 6.2vw, 1.95rem);
+        line-height: 1.08;
+    }
+
+    #landing .land-text p {
+        max-width: 42ch;
+        font-size: clamp(.82rem, 3.45vw, .92rem);
+        line-height: 1.42;
+    }
+
+    #landing .puzzle-board {
+        width: min(63vw, 252px);
+        margin-bottom: 7px;
+    }
+
+    #landing .puzzle-piece > span { font-size: clamp(.64rem, 2.8vw, .76rem); }
+    #landing .puzzle-piece-center > span { font-size: clamp(.7rem, 3vw, .82rem); }
+    #landing .puzzle-piece > span::before { width: 14px; height: 2px; margin-bottom: 5px; }
+    #landing .puzzle-copy > p { margin-bottom: 2px; font-size: .8rem; }
+    #landing .puzzle-copy h3 { font-size: clamp(1.48rem, 6vw, 1.88rem); }
+}
+
+@media (max-width: 370px) {
+    #landing { padding: 66px 12px 18px; }
+    #landing .land-text h2 { font-size: 1.48rem; }
+    #landing .puzzle-board { width: min(62vw, 224px); }
+    #landing .puzzle-piece > span { font-size: .62rem; }
+    #landing .puzzle-copy h3 { font-size: 1.44rem; }
+}
